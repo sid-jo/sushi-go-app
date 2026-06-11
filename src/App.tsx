@@ -126,33 +126,44 @@ function RoundEndScreen({
         </div>
       </div>
 
-      {/* Food icon medley */}
-      <div className="relative w-full flex flex-wrap items-center justify-center gap-3 px-2">
-        {FOODS.map((f, i) => {
-          const size = 76;
-          const rot = ((i * 47) % 30) - 15;
-          return (
-            <div
-              key={f.name}
-              className="bob"
-              style={{
-                width: size,
-                height: size,
-                borderRadius: '50%',
-                background: `radial-gradient(circle at 50% 45%, #fff 0 55%, ${f.accent} 55% 100%)`,
-                border: '3px solid #fff',
-                boxShadow: '0 6px 14px rgba(0,0,0,0.25)',
-                transform: `rotate(${rot}deg)`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                animationDelay: `${i * 0.12}s`,
-              }}
-            >
-              <img src={f.img} alt={f.name} style={{ width: size * 0.78, height: size * 0.78, objectFit: 'contain' }} />
-            </div>
-          );
-        })}
+      {/* Shared plate of food */}
+      <div
+        className="relative"
+        style={{
+          width: 300,
+          height: 300,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle at 50% 45%, #fffdf6 0 62%, #f0e3c4 62% 88%, #d9c79e 88% 100%)',
+          border: '6px solid #fff',
+          boxShadow: '0 14px 30px rgba(0,0,0,0.3), inset 0 -8px 18px rgba(0,0,0,0.12)',
+        }}
+      >
+          {FOODS.map((f, i) => {
+            const angle = (i / FOODS.length) * Math.PI * 2 - Math.PI / 2;
+            const radius = 88;
+            const size = 92;
+            const cx = 150 + Math.cos(angle) * radius - size / 2;
+            const cy = 150 + Math.sin(angle) * radius - size / 2;
+            const rot = ((i * 53) % 40) - 20;
+            return (
+              <img
+                key={f.name}
+                src={f.img}
+                alt={f.name}
+                className="bob absolute"
+                style={{
+                  left: cx,
+                  top: cy,
+                  width: size,
+                  height: size,
+                  objectFit: 'contain',
+                  transform: `rotate(${rot}deg)`,
+                  filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.25))',
+                  animationDelay: `${i * 0.12}s`,
+                }}
+              />
+            );
+          })}
       </div>
 
       <p className="text-base font-semibold" style={{ color: '#412009' }}>
@@ -184,7 +195,6 @@ function GameOverScreen({ onPlayAgain }: { onPlayAgain: () => void }) {
   return (
     <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-8 text-center relative z-10">
       <h2 className="sushi-logo text-6xl m-0">GAME OVER!</h2>
-      <h2 className="sushi-logo text-5xl m-0">ITADAKIMASU!</h2>
 
       <button
         onClick={onPlayAgain}
