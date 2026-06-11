@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fredoka', system-ui, sans-serif;
+
+  /* Sushi Go! palette */
+  --color-sushi-red:       #CC1529;
+  --color-sushi-red-dark:  #920502;
+  --color-sushi-yellow:    #E5BE38;
+  --color-sushi-teal:      #ADE1DF;
+  --color-sushi-teal-dark: #3CBBB1;
+  --color-sushi-pink:      #FCD0C9;
+  --color-sushi-purple:    #C9A2E3;
+  --color-sushi-blue:      #6292E2;
+  --color-sushi-cream:     #EDE1C6;
+  --color-sushi-brown:     #412009;
+  --color-sushi-gold:      #CDA132;
+  --color-sushi-mauve:     #AE99A0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  background-color: #EDE1C6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ctext x='10' y='32' font-size='22' opacity='0.08' transform='rotate(-15,40,40)'%3E🍣%3C/text%3E%3Ctext x='45' y='68' font-size='18' opacity='0.07' transform='rotate(10,40,40)'%3E🍱%3C/text%3E%3C/svg%3E");
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Pass flash animation */
+@keyframes passFlash {
+  0%   { opacity: 0; transform: scale(0.85) translateY(8px); }
+  12%  { opacity: 1; transform: scale(1.04) translateY(0); }
+  70%  { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.95) translateY(-4px); }
+}
+
+.pass-flash {
+  animation: passFlash 0.85s ease-out forwards;
+}
+
+/* Conveyor belt slider styling */
+input[type='range'].sushi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #CC1529 var(--pct, 50%), #AE99A0 var(--pct, 50%));
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].sushi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #CC1529;
+  border: 3px solid #EDE1C6;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+input[type='range'].sushi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].sushi-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+input[type='range'].sushi-slider:disabled::-webkit-slider-thumb {
+  transform: none;
+}

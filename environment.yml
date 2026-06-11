@@ -1,0 +1,16 @@
+# Conda environment for the Sushi Go! Timer.
+#
+# This is a React/TypeScript project — its real dependencies live in app/package.json
+# and are installed with npm. Conda is used here only to provision the Node.js toolchain
+# so you don't need a separate system-wide Node install.
+#
+# Setup:
+#   conda env create -f environment.yml
+#   conda activate sushi-go-timer
+#   cd app && npm install
+#   npm run dev
+name: sushi-go-timer
+channels:
+  - conda-forge
+dependencies:
+  - nodejs=22.*   # bundles npm; provides the dev server, build, and lint toolchain
