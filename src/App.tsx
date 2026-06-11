@@ -8,7 +8,7 @@ import { WoodPanel } from './components/WoodPanel';
 import { useTimer } from './hooks/useTimer';
 import { useBellSound } from './hooks/useBellSound';
 import { cardsPerPlayer } from './assets/theme';
-import { CARDS, pudding } from './assets/cards';
+import { FOODS } from './assets/food';
 
 type Phase = 'setup' | 'playing' | 'roundEnd' | 'gameOver';
 
@@ -108,8 +108,6 @@ function RoundEndScreen({
   onGameOver: () => void;
 }) {
   const isLastRound = round >= totalRounds;
-  // Show a fanned hand of 5 random cards
-  const hand = Array.from({ length: 5 }, (_, i) => CARDS[(i * 3 + round) % CARDS.length]);
 
   return (
     <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-7 text-center relative z-10">
@@ -128,27 +126,31 @@ function RoundEndScreen({
         </div>
       </div>
 
-      {/* Fanned hand */}
-      <div className="relative h-44 w-full flex items-end justify-center">
-        {hand.map((c, i) => {
-          const offset = i - 2;
+      {/* Food icon medley */}
+      <div className="relative w-full flex flex-wrap items-center justify-center gap-3 px-2">
+        {FOODS.map((f, i) => {
+          const size = 76;
+          const rot = ((i * 47) % 30) - 15;
           return (
-            <img
-              key={i}
-              src={c.img}
-              alt={c.name}
-              className="absolute bottom-0"
+            <div
+              key={f.name}
+              className="bob"
               style={{
-                width: 88,
-                height: 118,
-                objectFit: 'cover',
-                borderRadius: 10,
+                width: size,
+                height: size,
+                borderRadius: '50%',
+                background: `radial-gradient(circle at 50% 45%, #fff 0 55%, ${f.accent} 55% 100%)`,
                 border: '3px solid #fff',
-                boxShadow: '0 8px 16px rgba(0,0,0,0.3)',
-                transform: `translateX(${offset * 50}px) rotate(${offset * 10}deg) translateY(${Math.abs(offset) * 8}px)`,
-                zIndex: 10 - Math.abs(offset),
+                boxShadow: '0 6px 14px rgba(0,0,0,0.25)',
+                transform: `rotate(${rot}deg)`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                animationDelay: `${i * 0.12}s`,
               }}
-            />
+            >
+              <img src={f.img} alt={f.name} style={{ width: size * 0.78, height: size * 0.78, objectFit: 'contain' }} />
+            </div>
           );
         })}
       </div>
@@ -158,6 +160,7 @@ function RoundEndScreen({
           ? 'Final scores time — count those puddings! 🍮'
           : 'Score your cards, deal the next round.'}
       </p>
+
 
       <button
         onClick={isLastRound ? onGameOver : onNextRound}
@@ -179,29 +182,9 @@ function RoundEndScreen({
 
 function GameOverScreen({ onPlayAgain }: { onPlayAgain: () => void }) {
   return (
-    <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-6 text-center relative z-10">
-      <div className="spin-slow">
-        <img
-          src={pudding}
-          alt="pudding"
-          style={{
-            width: 140,
-            height: 188,
-            objectFit: 'cover',
-            borderRadius: 14,
-            border: '4px solid #fff',
-            boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
-          }}
-        />
-      </div>
-
+    <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-8 text-center relative z-10">
+      <h2 className="sushi-logo text-6xl m-0">GAME OVER!</h2>
       <h2 className="sushi-logo text-5xl m-0">ITADAKIMASU!</h2>
-      <p className="text-lg font-semibold" style={{ color: '#920502' }}>
-        Thanks for playing Sushi Go!
-      </p>
-      <p className="text-sm font-medium" style={{ color: '#412009' }}>
-        Count your puddings — highest score wins! 🍮
-      </p>
 
       <button
         onClick={onPlayAgain}
