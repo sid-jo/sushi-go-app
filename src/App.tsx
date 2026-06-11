@@ -249,8 +249,8 @@ export default function App() {
 
   return (
     <div className="w-full min-h-dvh flex flex-col">
-      {/* Top revolving belt */}
-      <ConveyorBelt speed={40} cardSize={72} />
+      {/* Top revolving belt — kaiten-zushi conveyor */}
+      <ConveyorBelt speed={40} itemSize={64} />
 
       <main className="flex-1 flex flex-col items-center justify-start py-6">
         {phase === 'setup' && <Setup onStart={handleStart} />}
@@ -261,7 +261,7 @@ export default function App() {
             config={config}
             currentRound={currentRound}
             onRoundComplete={handleRoundComplete}
-            onReset={() => {}}
+            onQuit={handlePlayAgain}
           />
         )}
 
@@ -277,8 +277,8 @@ export default function App() {
         {phase === 'gameOver' && <GameOverScreen onPlayAgain={handlePlayAgain} />}
       </main>
 
-      {/* Bottom revolving belt (reverse) */}
-      <ConveyorBelt speed={55} cardSize={64} reverse />
+      {/* Bottom — wooden side panel of the Sushi Go! tin */}
+      <WoodPanel height={64} />
     </div>
   );
 }
