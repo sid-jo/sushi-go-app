@@ -1,4 +1,5 @@
-import wood from '../assets/wood-panel.jpg';
+import woodH from '../assets/wood-panel.jpg';
+import woodV from '../assets/wood-panel-vertical.jpg';
 
 interface WoodPanelProps {
   /** width when vertical (px) or height when horizontal (px) */
@@ -19,9 +20,9 @@ export function WoodPanel({
     <div
       className={`wood-panel ${isVertical ? 'wood-panel--v' : 'wood-panel--h'} ${className}`}
       style={{
-        backgroundImage: `url(${wood})`,
+        backgroundImage: `url(${isVertical ? woodV : woodH})`,
         ...(isVertical
-          ? { width: thickness, height: '100%' }
+          ? { width: thickness, alignSelf: 'stretch' }
           : { height: thickness, width: '100%' }),
       }}
       aria-hidden
