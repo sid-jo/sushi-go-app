@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { cardsPerPlayer } from '../assets/theme';
-import { CARDS, nigiri, maki, sashimi } from '../assets/cards';
+import { nigiri, maki, sashimi } from '../assets/cards';
 
 interface SetupProps {
   onStart: (players: number, rounds: number, intervalSec: number) => void;
@@ -180,18 +180,6 @@ export function Setup({ onStart }: SetupProps) {
         START THE BELT 🛎️
       </button>
 
-      {/* Mini deck preview */}
-      <div className="flex justify-center gap-1 mt-1 flex-wrap">
-        {CARDS.map(c => (
-          <span
-            key={c.name}
-            className="text-xs px-2 py-0.5 rounded-full font-semibold"
-            style={{ background: c.accent, color: '#412009', border: '1.5px solid #412009' }}
-          >
-            {c.name}
-          </span>
-        ))}
-      </div>
     </div>
   );
 }

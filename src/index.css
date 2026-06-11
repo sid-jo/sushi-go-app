@@ -82,30 +82,39 @@ body {
   will-change: transform;
 }
 
-.conveyor-card {
+.conveyor-plate {
   flex: none;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 3px solid #fff;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.35), 0 2px 0 rgba(0,0,0,0.15);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.15);
   transition: transform 0.2s;
 }
-.conveyor-card img {
+
+/* ─── Wood panel (Sushi Go! tin trim) ─────────────────────────────────────── */
+
+.wood-panel {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  border-top: 4px solid #412009;
+  border-bottom: 4px solid #412009;
+  box-shadow:
+    inset 0 6px 12px rgba(0,0,0,0.35),
+    inset 0 -6px 12px rgba(0,0,0,0.35),
+    0 -4px 16px rgba(0,0,0,0.2);
 }
 
-/* ─── Pass card flying across screen ──────────────────────────────────────── */
+/* ─── Pass pill flying across screen ──────────────────────────────────────── */
 
 @keyframes passFly {
-  0%   { opacity: 0; transform: translate(-120%, 20%) rotate(-25deg) scale(0.6); }
-  20%  { opacity: 1; }
-  50%  { transform: translate(0, -10%) rotate(8deg) scale(1.1); }
-  80%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(120%, 20%) rotate(25deg) scale(0.6); }
+  0%   { opacity: 0; transform: translate(-120vw, 0) rotate(-12deg); }
+  15%  { opacity: 1; }
+  50%  { transform: translate(0, 0) rotate(0deg); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(120vw, 0) rotate(12deg); }
 }
 
 .pass-fly {
