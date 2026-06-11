@@ -4,6 +4,7 @@ import { TimerRing } from './components/TimerRing';
 import { Controls } from './components/Controls';
 import { PassIndicator } from './components/PassIndicator';
 import { ConveyorBelt } from './components/ConveyorBelt';
+import { WoodPanel } from './components/WoodPanel';
 import { useTimer } from './hooks/useTimer';
 import { useBellSound } from './hooks/useBellSound';
 import { cardsPerPlayer } from './assets/theme';
@@ -23,12 +24,12 @@ function PlayingScreen({
   config,
   currentRound,
   onRoundComplete,
-  onReset,
+  onQuit,
 }: {
   config: GameConfig;
   currentRound: number;
   onRoundComplete: () => void;
-  onReset: () => void;
+  onQuit: () => void;
 }) {
   const totalBells = cardsPerPlayer[config.players];
   const intervalMs = config.intervalSec * 1000;
@@ -47,10 +48,10 @@ function PlayingScreen({
     onComplete: onRoundComplete,
   });
 
-  const handleReset = useCallback(() => {
+  const handleStop = useCallback(() => {
     reset();
-    onReset();
-  }, [reset, onReset]);
+    onQuit();
+  }, [reset, onQuit]);
 
   return (
     <div className="w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-5 relative z-10">
@@ -83,34 +84,11 @@ function PlayingScreen({
           isRunning={isRunning}
           onStart={start}
           onPause={pause}
-          onReset={handleReset}
+          onReset={handleStop}
         />
-      </div>
-
-      {/* Up-next preview cards */}
-      <div className="flex justify-center items-end gap-1">
-        <span className="text-xs font-bold uppercase tracking-widest mr-2" style={{ color: '#412009' }}>
-          up next →
-        </span>
-        {[1, 2, 3].map(offset => {
-          const c = CARDS[(bellsRung + offset) % CARDS.length];
-          return (
-            <img
-              key={offset}
-              src={c.img}
-              alt={c.name}
-              className="rounded-md"
-              style={{
-                width: 28,
-                height: 38,
-                objectFit: 'cover',
-                border: '2px solid #fff',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.25)',
-                opacity: 1 - offset * 0.2,
-              }}
-            />
-          );
-        })}
+        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: '#920502', opacity: 0.7 }}>
+          ⏹ stop = quit to menu
+        </p>
       </div>
     </div>
   );
