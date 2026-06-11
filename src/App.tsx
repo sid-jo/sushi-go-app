@@ -252,33 +252,38 @@ export default function App() {
       {/* Top revolving belt — kaiten-zushi conveyor */}
       <ConveyorBelt speed={40} itemSize={64} />
 
-      <main className="flex-1 flex flex-col items-center justify-start py-6">
-        {phase === 'setup' && <Setup onStart={handleStart} />}
+      {/* Playfield framed by vertical bamboo/wood tin panels on left & right */}
+      <div className="flex-1 flex w-full">
+        <WoodPanel thickness={28} orientation="vertical" />
 
-        {phase === 'playing' && (
-          <PlayingScreen
-            key={currentRound}
-            config={config}
-            currentRound={currentRound}
-            onRoundComplete={handleRoundComplete}
-            onQuit={handlePlayAgain}
-          />
-        )}
+        <main className="flex-1 flex flex-col items-center justify-start py-6 min-w-0">
+          {phase === 'setup' && <Setup onStart={handleStart} />}
 
-        {phase === 'roundEnd' && (
-          <RoundEndScreen
-            round={currentRound}
-            totalRounds={config.rounds}
-            onNextRound={handleNextRound}
-            onGameOver={handleGameOver}
-          />
-        )}
+          {phase === 'playing' && (
+            <PlayingScreen
+              key={currentRound}
+              config={config}
+              currentRound={currentRound}
+              onRoundComplete={handleRoundComplete}
+              onQuit={handlePlayAgain}
+            />
+          )}
 
-        {phase === 'gameOver' && <GameOverScreen onPlayAgain={handlePlayAgain} />}
-      </main>
+          {phase === 'roundEnd' && (
+            <RoundEndScreen
+              round={currentRound}
+              totalRounds={config.rounds}
+              onNextRound={handleNextRound}
+              onGameOver={handleGameOver}
+            />
+          )}
 
-      {/* Bottom — wooden side panel of the Sushi Go! tin */}
-      <WoodPanel height={64} />
+          {phase === 'gameOver' && <GameOverScreen onPlayAgain={handlePlayAgain} />}
+        </main>
+
+        <WoodPanel thickness={28} orientation="vertical" />
+      </div>
     </div>
   );
 }
+
