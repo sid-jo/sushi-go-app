@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
 import { cardsPerPlayer } from '../assets/theme';
-import { nigiri, maki, sashimi } from '../assets/cards';
 
 interface SetupProps {
   onStart: (players: number, rounds: number, intervalSec: number) => void;
 }
 
-const HERO_CARDS = [nigiri, maki, sashimi];
+
 
 export function Setup({ onStart }: SetupProps) {
   const [players, setPlayers] = useState(4);
@@ -22,33 +21,8 @@ export function Setup({ onStart }: SetupProps) {
 
   return (
     <div className="w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-6 relative z-10">
-      {/* Hero — fanned out cards + Sushi Go logo */}
+      {/* Hero — Sushi Go logo */}
       <div className="text-center pt-2">
-        <div className="relative h-32 flex items-end justify-center mb-3">
-          {HERO_CARDS.map((src, i) => {
-            const offset = i - 1; // -1, 0, 1
-            return (
-              <img
-                key={i}
-                src={src}
-                alt=""
-                className="absolute bottom-0 wobble"
-                style={{
-                  width: 84,
-                  height: 112,
-                  objectFit: 'cover',
-                  borderRadius: 10,
-                  border: '3px solid #fff',
-                  boxShadow: '0 8px 18px rgba(0,0,0,0.3)',
-                  transform: `translateX(${offset * 64}px) rotate(${offset * 12}deg)`,
-                  zIndex: 10 - Math.abs(offset),
-                  animationDelay: `${i * 0.2}s`,
-                }}
-              />
-            );
-          })}
-        </div>
-
         <h1 className="sushi-logo text-5xl m-0">SUSHI GO!</h1>
         <p className="mt-2 font-bold tracking-widest text-sm uppercase" style={{ color: '#920502' }}>
           ★ Interval Timer ★

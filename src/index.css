@@ -52,17 +52,35 @@ body {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 14px 0;
+  padding: 18px 0;
   isolation: isolate;
+  /* metal frame top + bottom */
+  border-top: 3px solid #2a1606;
+  border-bottom: 3px solid #2a1606;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
 }
 
+/* Belt surface — dark rubber with diagonal cleats + side rails */
 .conveyor-rail {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, transparent 0 8px, #412009 8px 14px, #6b4226 14px calc(100% - 14px), #412009 calc(100% - 14px) calc(100% - 8px), transparent calc(100% - 8px) 100%),
-    repeating-linear-gradient(90deg, #5a3417 0 18px, #6b4226 18px 36px);
-  box-shadow: inset 0 6px 12px rgba(0,0,0,0.35), inset 0 -6px 12px rgba(0,0,0,0.35);
+    /* top + bottom polished metal rails */
+    linear-gradient(180deg,
+      #c9c9d2 0 6px,
+      #6c6c75 6px 10px,
+      transparent 10px calc(100% - 10px),
+      #6c6c75 calc(100% - 10px) calc(100% - 6px),
+      #c9c9d2 calc(100% - 6px) 100%),
+    /* diagonal rubber cleats */
+    repeating-linear-gradient(115deg,
+      #2b2b30 0 14px,
+      #1b1b1f 14px 18px,
+      #353539 18px 30px),
+    #232328;
+  box-shadow:
+    inset 0 14px 18px rgba(0,0,0,0.55),
+    inset 0 -14px 18px rgba(0,0,0,0.55);
   z-index: 0;
 }
 
@@ -75,7 +93,7 @@ body {
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 14px;
+  gap: 16px;
   width: max-content;
   padding: 0 8px;
   animation: beltScroll var(--belt-speed, 35s) linear infinite;
@@ -89,23 +107,55 @@ body {
   align-items: center;
   justify-content: center;
   border: 3px solid #fff;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.5), inset 0 -3px 6px rgba(0,0,0,0.18);
   transition: transform 0.2s;
 }
 
 /* ─── Wood panel (Sushi Go! tin trim) ─────────────────────────────────────── */
 
 .wood-panel {
-  width: 100%;
+  position: relative;
+  background-color: #a86b3d;
+}
+
+.wood-panel--h {
   background-repeat: repeat-x;
   background-size: auto 100%;
   border-top: 4px solid #412009;
   border-bottom: 4px solid #412009;
   box-shadow:
     inset 0 6px 12px rgba(0,0,0,0.35),
-    inset 0 -6px 12px rgba(0,0,0,0.35),
-    0 -4px 16px rgba(0,0,0,0.2);
+    inset 0 -6px 12px rgba(0,0,0,0.35);
 }
+
+/* Vertical bamboo-tin trim: image is pre-rotated so planks read vertically;
+   add a subtle twine cross-binding overlay to evoke the woven bamboo box. */
+.wood-panel--v {
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: center top;
+  border-left: 3px solid #412009;
+  border-right: 3px solid #412009;
+  box-shadow:
+    inset 4px 0 8px rgba(0,0,0,0.4),
+    inset -4px 0 8px rgba(0,0,0,0.4);
+}
+
+/* Twine cross-binding bands like the tin photo */
+.wood-panel--v::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent 0 60px,
+      rgba(40,20,5,0.5) 60px 64px,
+      transparent 64px 124px,
+      rgba(255,255,255,0.08) 124px 126px);
+}
+
+
 
 /* ─── Pass pill flying across screen ──────────────────────────────────────── */
 
