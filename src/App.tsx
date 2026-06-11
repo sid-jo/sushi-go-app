@@ -182,29 +182,9 @@ function RoundEndScreen({
 
 function GameOverScreen({ onPlayAgain }: { onPlayAgain: () => void }) {
   return (
-    <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-6 text-center relative z-10">
-      <div className="spin-slow">
-        <img
-          src={pudding}
-          alt="pudding"
-          style={{
-            width: 140,
-            height: 188,
-            objectFit: 'cover',
-            borderRadius: 14,
-            border: '4px solid #fff',
-            boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
-          }}
-        />
-      </div>
-
+    <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-8 text-center relative z-10">
+      <h2 className="sushi-logo text-6xl m-0">GAME OVER!</h2>
       <h2 className="sushi-logo text-5xl m-0">ITADAKIMASU!</h2>
-      <p className="text-lg font-semibold" style={{ color: '#920502' }}>
-        Thanks for playing Sushi Go!
-      </p>
-      <p className="text-sm font-medium" style={{ color: '#412009' }}>
-        Count your puddings — highest score wins! 🍮
-      </p>
 
       <button
         onClick={onPlayAgain}
