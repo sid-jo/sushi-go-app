@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { cardsPerPlayer } from '../assets/theme';
-import { CARDS, nigiri, maki, sashimi } from '../assets/cards';
+import { nigiri, maki, sashimi } from '../assets/cards';
 
 interface SetupProps {
   onStart: (players: number, rounds: number, intervalSec: number) => void;

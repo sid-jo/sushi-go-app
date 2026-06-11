@@ -1,5 +1,3 @@
-import { CARDS } from '../assets/cards';
-
 interface TimerRingProps {
   remaining: number;  // ms
   total: number;      // ms (full interval)
@@ -19,9 +17,6 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
   const secondsLeft = Math.ceil(remaining / 1000);
   const isUrgent = progress < 0.25;
 
-  // Pick a card to feature for this pass — cycle through the deck
-  const featured = CARDS[bellsRung % CARDS.length];
-
   return (
     <div className="flex flex-col items-center gap-3">
       {/* Pass counter chip */}
@@ -33,9 +28,8 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
         <span style={{ color: '#AE99A0' }}>/ {totalBells}</span>
       </div>
 
-      {/* SVG Ring with featured card in center */}
+      {/* SVG Ring with countdown number in center */}
       <div className="relative">
-        {/* Plate shadow */}
         <div
           className="absolute rounded-full"
           style={{
@@ -50,7 +44,6 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
           height={SIZE}
           style={{ transform: 'rotate(-90deg)', position: 'relative', zIndex: 1 }}
         >
-          {/* Outer plate ring (decorative) */}
           <circle
             cx={SIZE / 2}
             cy={SIZE / 2}
@@ -60,7 +53,6 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
             strokeWidth={2}
             opacity={0.4}
           />
-          {/* Background track — chopstick-brown */}
           <circle
             cx={SIZE / 2}
             cy={SIZE / 2}
@@ -70,7 +62,6 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
             strokeWidth={STROKE}
             opacity={0.35}
           />
-          {/* Progress arc */}
           <circle
             cx={SIZE / 2}
             cy={SIZE / 2}
@@ -83,7 +74,6 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
             strokeDashoffset={dashOffset}
             style={{ transition: isRunning ? 'stroke 0.3s' : 'none' }}
           />
-          {/* Tick marks for each pass */}
           {Array.from({ length: totalBells }).map((_, i) => {
             const angle = (i / totalBells) * 2 * Math.PI;
             const r1 = RADIUS + STROKE / 2 + 4;
@@ -106,48 +96,29 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
           })}
         </svg>
 
-        {/* Center content — the featured card */}
+        {/* Center content — big countdown number */}
         <div
           className="absolute inset-0 flex flex-col items-center justify-center"
           style={{ zIndex: 2 }}
         >
           <div
-            key={bellsRung}
-            className="card-pop relative"
-            style={{ width: 110, height: 148 }}
+            className="font-bold tabular-nums leading-none"
+            style={{
+              fontSize: '5.5rem',
+              color: isUrgent ? '#CC1529' : '#412009',
+              textShadow: '0 3px 0 rgba(0,0,0,0.1)',
+              transition: 'color 0.3s',
+            }}
           >
-            <img
-              src={featured.img}
-              alt={featured.name}
-              className="w-full h-full object-cover rounded-xl border-[3px] border-white"
-              style={{ boxShadow: '0 8px 20px rgba(0,0,0,0.35)' }}
-              draggable={false}
-            />
-            {/* Countdown badge over card */}
-            <div
-              className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center justify-center rounded-full font-bold tabular-nums"
-              style={{
-                width: 56,
-                height: 56,
-                background: isUrgent ? '#CC1529' : '#412009',
-                color: '#fff',
-                border: '3px solid #fff',
-                boxShadow: '0 4px 10px rgba(0,0,0,0.3)',
-                fontSize: secondsLeft >= 10 ? '1.5rem' : '1.85rem',
-                transition: 'background-color 0.3s',
-              }}
-            >
-              {secondsLeft}
-            </div>
+            {secondsLeft}
+          </div>
+          <div
+            className="text-xs font-bold uppercase tracking-widest mt-1"
+            style={{ color: '#920502', opacity: 0.7 }}
+          >
+            seconds
           </div>
         </div>
-      </div>
-
-      {/* Card name caption */}
-      <div className="text-center mt-4">
-        <span className="sushi-chip text-xs" style={{ background: featured.accent, color: '#412009' }}>
-          {featured.name}
-        </span>
       </div>
 
       {!isRunning && bellsRung === 0 && (

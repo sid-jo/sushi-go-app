@@ -1,45 +1,50 @@
-import { CARDS } from '../assets/cards';
+import { FOODS } from '../assets/food';
 
 interface ConveyorBeltProps {
-  speed?: number;     // seconds for one full loop
+  speed?: number;
   reverse?: boolean;
-  cardSize?: number;  // px
+  itemSize?: number;
   className?: string;
-  tilt?: number;      // deg tilt of each card
 }
 
-// Endless revolving sushi belt. Cards are tripled so the marquee loops seamlessly.
+// Endless revolving sushi belt with extracted food items (no card backgrounds).
+// Each food rides on a little colored "plate" so it reads as a kaiten-zushi belt.
 export function ConveyorBelt({
   speed = 35,
   reverse = false,
-  cardSize = 88,
+  itemSize = 72,
   className = '',
-  tilt = -4,
 }: ConveyorBeltProps) {
-  const loop = [...CARDS, ...CARDS, ...CARDS];
+  const loop = [...FOODS, ...FOODS, ...FOODS];
+  const plateSize = Math.round(itemSize * 1.15);
 
   return (
     <div
       className={`conveyor-belt ${className}`}
       style={{ ['--belt-speed' as string]: `${speed}s` }}
     >
-      {/* The wooden belt rails */}
       <div className="conveyor-rail" />
       <div
         className="conveyor-track"
         style={{ animationDirection: reverse ? 'reverse' : 'normal' }}
       >
-        {loop.map((c, i) => (
+        {loop.map((f, i) => (
           <div
             key={i}
-            className="conveyor-card"
+            className="conveyor-plate"
             style={{
-              width: cardSize,
-              height: cardSize * 1.35,
-              transform: `rotate(${(i % 2 === 0 ? tilt : -tilt) * 0.6}deg)`,
+              width: plateSize,
+              height: plateSize,
+              background: `radial-gradient(circle at 50% 45%, #fff 0 55%, ${f.accent} 55% 100%)`,
+              transform: `translateY(${i % 2 === 0 ? -2 : 2}px)`,
             }}
           >
-            <img src={c.img} alt={c.name} draggable={false} />
+            <img
+              src={f.img}
+              alt={f.name}
+              draggable={false}
+              style={{ width: itemSize, height: itemSize, objectFit: 'contain' }}
+            />
           </div>
         ))}
       </div>
