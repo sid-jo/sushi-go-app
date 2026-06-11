@@ -8,7 +8,7 @@ import { WoodPanel } from './components/WoodPanel';
 import { useTimer } from './hooks/useTimer';
 import { useBellSound } from './hooks/useBellSound';
 import { cardsPerPlayer } from './assets/theme';
-import { CARDS, pudding } from './assets/cards';
+import { FOODS } from './assets/food';
 
 type Phase = 'setup' | 'playing' | 'roundEnd' | 'gameOver';
 
