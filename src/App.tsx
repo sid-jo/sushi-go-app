@@ -98,17 +98,11 @@ function PlayingScreen({
 
 function RoundEndScreen({
   round,
-  totalRounds,
   onNextRound,
-  onGameOver,
 }: {
   round: number;
-  totalRounds: number;
   onNextRound: () => void;
-  onGameOver: () => void;
 }) {
-  const isLastRound = round >= totalRounds;
-
   return (
     <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-7 text-center relative z-10">
       <div className="stamp-in inline-block">
@@ -167,23 +161,20 @@ function RoundEndScreen({
       </div>
 
       <p className="text-base font-semibold" style={{ color: '#412009' }}>
-        {isLastRound
-          ? 'Final scores time — count those puddings! 🍮'
-          : 'Score your cards, deal the next round.'}
+        Score your cards, deal the next round.
       </p>
 
-
       <button
-        onClick={isLastRound ? onGameOver : onNextRound}
+        onClick={onNextRound}
         className="w-full py-4 rounded-3xl text-xl font-bold active:translate-y-1 active:shadow-none transition-all"
         style={{
-          background: isLastRound ? '#412009' : '#3CBBB1',
+          background: '#3CBBB1',
           color: '#fff',
           border: '4px solid #412009',
           boxShadow: '0 6px 0 #412009, 0 8px 18px rgba(0,0,0,0.25)',
         }}
       >
-        {isLastRound ? 'See Final Scores 🎌' : `Start Round ${round + 1} →`}
+        Start Round {round + 1} →
       </button>
     </div>
   );
@@ -191,13 +182,17 @@ function RoundEndScreen({
 
 // ─── Game Over Screen ─────────────────────────────────────────────────────────
 
-function GameOverScreen({ onPlayAgain }: { onPlayAgain: () => void }) {
+function GameOverScreen({ onHome }: { onHome: () => void }) {
   return (
     <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-8 text-center relative z-10">
       <h2 className="sushi-logo text-6xl m-0">GAME OVER!</h2>
 
+      <p className="text-base font-semibold" style={{ color: '#412009' }}>
+        Thanks for playing — tally those pudding points!
+      </p>
+
       <button
-        onClick={onPlayAgain}
+        onClick={onHome}
         className="w-full py-4 rounded-3xl text-xl font-bold active:translate-y-1 active:shadow-none transition-all"
         style={{
           background: '#CC1529',
@@ -206,7 +201,7 @@ function GameOverScreen({ onPlayAgain }: { onPlayAgain: () => void }) {
           boxShadow: '0 6px 0 #412009, 0 8px 18px rgba(0,0,0,0.25)',
         }}
       >
-        Play Again 🛎️
+        Back to Home
       </button>
     </div>
   );
@@ -225,13 +220,14 @@ export default function App() {
     setPhase('playing');
   }, []);
 
-  const handleRoundComplete = useCallback(() => setPhase('roundEnd'), []);
+  const handleRoundComplete = useCallback(() => {
+    setPhase(currentRound >= config.rounds ? 'gameOver' : 'roundEnd');
+  }, [currentRound, config.rounds]);
   const handleNextRound = useCallback(() => {
     setCurrentRound(r => r + 1);
     setPhase('playing');
   }, []);
-  const handleGameOver = useCallback(() => setPhase('gameOver'), []);
-  const handlePlayAgain = useCallback(() => {
+  const handleHome = useCallback(() => {
     setCurrentRound(1);
     setPhase('setup');
   }, []);
@@ -258,20 +254,18 @@ export default function App() {
               config={config}
               currentRound={currentRound}
               onRoundComplete={handleRoundComplete}
-              onQuit={handlePlayAgain}
+              onQuit={handleHome}
             />
           )}
 
           {phase === 'roundEnd' && (
             <RoundEndScreen
               round={currentRound}
-              totalRounds={config.rounds}
               onNextRound={handleNextRound}
-              onGameOver={handleGameOver}
             />
           )}
 
-          {phase === 'gameOver' && <GameOverScreen onPlayAgain={handlePlayAgain} />}
+          {phase === 'gameOver' && <GameOverScreen onHome={handleHome} />}
         </main>
 
         <WoodPanel thickness={28} orientation="vertical" />
