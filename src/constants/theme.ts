@@ -1,4 +1,4 @@
-// Sushi Go! color palette — derived from colors.md and visual card assets
+// Sushi Go! color palette
 export const colors = {
   red:    '#CC1529',  // bright card red — primary actions
   redDark:'#920502',  // box dark red

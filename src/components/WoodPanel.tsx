@@ -1,5 +1,5 @@
-import woodH from '../assets/wood-panel.jpg';
-import woodV from '../assets/wood-panel-vertical.jpg';
+import woodH from '../assets/images/wood-panel.jpg';
+import woodV from '../assets/images/wood-panel-vertical.jpg';
 
 interface WoodPanelProps {
   /** width when vertical (px) or height when horizontal (px) */

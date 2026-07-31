@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { cardsPerPlayer } from '../assets/theme';
+import { cardsPerPlayer } from '../constants/theme';
 
 interface SetupProps {
   onStart: (players: number, rounds: number, intervalSec: number) => void;

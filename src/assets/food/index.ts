@@ -1,10 +1,10 @@
-import dumpling from '../food-extracted/dumpling.png';
-import maki from '../food-extracted/maki.png';
-import nigiri from '../food-extracted/nigiri.png';
-import pudding from '../food-extracted/pudding.png';
-import sashimi from '../food-extracted/sashimi.png';
-import tempura from '../food-extracted/tempura.png';
-import wasabi from '../food-extracted/wasabi.png';
+import dumpling from './dumpling.png';
+import maki from './maki.png';
+import nigiri from './nigiri.png';
+import pudding from './pudding.png';
+import sashimi from './sashimi.png';
+import tempura from './tempura.png';
+import wasabi from './wasabi.png';
 
 export interface FoodItem {
   name: string;
@@ -22,4 +22,3 @@ export const FOODS: FoodItem[] = [
   { name: 'Wasabi',   img: wasabi,   accent: '#F2C84B' },
   { name: 'Pudding',  img: pudding,  accent: '#F4C8C5' },
 ];
-

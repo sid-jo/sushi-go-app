@@ -7,7 +7,7 @@ import { ConveyorBelt } from './components/ConveyorBelt';
 import { WoodPanel } from './components/WoodPanel';
 import { useTimer } from './hooks/useTimer';
 import { useBellSound } from './hooks/useBellSound';
-import { cardsPerPlayer } from './assets/theme';
+import { cardsPerPlayer } from './constants/theme';
 import { FOODS } from './assets/food';
 
 type Phase = 'setup' | 'playing' | 'roundEnd' | 'gameOver';
