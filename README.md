@@ -2,6 +2,8 @@
 
 A themed interval timer for [Sushi Go!](https://gamewright.com/product/Sushi-Go) that rings a service bell at each pass so players know when to hand their cards — no GM needed.
 
+Click [HERE](https://sushi-go-timer.vercel.app/) to give it a try!
+
 ## Features
 
 - Configurable players (2–5), rounds (1–3), and pass interval (1–10 seconds)
