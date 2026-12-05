@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cardsPerPlayer, buildSchedule, SPEEDS, type Speed } from '../constants/rules';
+import { cardsPerPlayer, SPEEDS, type Speed } from '../constants/rules';
 
 interface SetupProps {
   onStart: (players: number, rounds: number, speed: Speed) => void;
@@ -12,8 +12,6 @@ export function Setup({ onStart }: SetupProps) {
 
   const cards = cardsPerPlayer[players];
   const passes = cards - 1;
-  const roundMs = buildSchedule(players, speed).reduce((a, b) => a + b, 0);
-  const minutes = Math.max(1, Math.round((rounds * roundMs) / 60000));
 
   return (
     <div className="w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-6 relative z-10">
