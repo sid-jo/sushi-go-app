@@ -1,5 +1,5 @@
 {
-  "name": "sushi-go-timer",
+  "name": "sushi-go-app",
   "private": true,
   "version": "1.0.0",
   "description": "Interval timer for the Sushi Go! card game",
@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "check": "node --experimental-strip-types checks/rules.check.ts",
     "preview": "vite preview"
   },
   "dependencies": {

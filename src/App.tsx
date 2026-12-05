@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { Setup } from './components/Setup';
 import { TimerRing } from './components/TimerRing';
 import { Controls } from './components/Controls';
@@ -6,8 +6,8 @@ import { PassIndicator } from './components/PassIndicator';
 import { ConveyorBelt } from './components/ConveyorBelt';
 import { WoodPanel } from './components/WoodPanel';
 import { useTimer } from './hooks/useTimer';
-import { useBellSound } from './hooks/useBellSound';
-import { cardsPerPlayer } from './constants/theme';
+import { unlockAudio, ringBell } from './bell';
+import { buildSchedule, type Speed } from './constants/rules';
 import { FOODS } from './assets/food';
 
 type Phase = 'setup' | 'playing' | 'roundEnd' | 'gameOver';
@@ -15,7 +15,7 @@ type Phase = 'setup' | 'playing' | 'roundEnd' | 'gameOver';
 interface GameConfig {
   players: number;
   rounds: number;
-  intervalSec: number;
+  speed: Speed;
 }
 
 // ─── Playing Screen ──────────────────────────────────────────────────────────
@@ -31,22 +31,33 @@ function PlayingScreen({
   onRoundComplete: () => void;
   onQuit: () => void;
 }) {
-  const totalBells = cardsPerPlayer[config.players];
-  const intervalMs = config.intervalSec * 1000;
-  const ring = useBellSound();
+  const schedule = buildSchedule(config.players, config.speed);
   const [passFlash, setPassFlash] = useState(0);
 
   const handleBell = useCallback(() => {
-    ring();
+    ringBell();
     setPassFlash(n => n + 1);
-  }, [ring]);
+  }, []);
 
-  const { remaining, isRunning, bellsRung, start, pause, reset } = useTimer({
-    intervalMs,
-    totalBells,
+  // Hold the screen briefly after the last bell so its PASS! banner is seen
+  // before the round-end screen replaces this one.
+  const doneTimer = useRef(0);
+  useEffect(() => () => clearTimeout(doneTimer.current), []);
+  const handleComplete = useCallback(() => {
+    doneTimer.current = window.setTimeout(onRoundComplete, 1000);
+  }, [onRoundComplete]);
+
+  const { remaining, total, totalBells, isRunning, bellsRung, start, pause, reset } = useTimer({
+    schedule,
     onBell: handleBell,
-    onComplete: onRoundComplete,
+    onComplete: handleComplete,
   });
+
+  // Play tap is a user gesture — the only safe place for Safari to (re)start audio.
+  const handlePlay = useCallback(() => {
+    unlockAudio();
+    start();
+  }, [start]);
 
   const handleStop = useCallback(() => {
     reset();
@@ -75,14 +86,14 @@ function PlayingScreen({
       >
         <TimerRing
           remaining={remaining}
-          total={intervalMs}
+          total={total}
           isRunning={isRunning}
           bellsRung={bellsRung}
           totalBells={totalBells}
         />
         <Controls
           isRunning={isRunning}
-          onStart={start}
+          onStart={handlePlay}
           onPause={pause}
           onReset={handleStop}
         />
@@ -144,7 +155,7 @@ function RoundEndScreen({
                 key={f.name}
                 src={f.img}
                 alt={f.name}
-                className="bob absolute"
+                className="absolute"
                 style={{
                   left: cx,
                   top: cy,
@@ -153,7 +164,6 @@ function RoundEndScreen({
                   objectFit: 'contain',
                   transform: `rotate(${rot}deg)`,
                   filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.25))',
-                  animationDelay: `${i * 0.12}s`,
                 }}
               />
             );
@@ -211,11 +221,12 @@ function GameOverScreen({ onHome }: { onHome: () => void }) {
 
 export default function App() {
   const [phase, setPhase] = useState<Phase>('setup');
-  const [config, setConfig] = useState<GameConfig>({ players: 4, rounds: 3, intervalSec: 6 });
+  const [config, setConfig] = useState<GameConfig>({ players: 4, rounds: 3, speed: 'normal' });
   const [currentRound, setCurrentRound] = useState(1);
 
-  const handleStart = useCallback((players: number, rounds: number, intervalSec: number) => {
-    setConfig({ players, rounds, intervalSec });
+  const handleStart = useCallback((players: number, rounds: number, speed: Speed) => {
+    unlockAudio(); // Start tap: begin loading the bell so round 1's first bell isn't the fallback
+    setConfig({ players, rounds, speed });
     setCurrentRound(1);
     setPhase('playing');
   }, []);

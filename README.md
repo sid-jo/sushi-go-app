@@ -6,8 +6,10 @@ Click [HERE](https://sushi-go-timer.vercel.app/) to give it a try!
 
 ## Features
 
-- Configurable players (2–5), rounds (1–3), and pass interval (1–10 seconds)
-- Bell sound on every pass (first 3 seconds of a reception bell)
+- Configurable players (2–5) and rounds (1–3)
+- Four speeds (Chill, Normal, Fast, Insane): passes start slower while players see each hand for the first time, then speed up once their starting hand comes back around
+- Bell rings once per pass, skipping the last card (no countdown needed when everyone holds one card)
+- Bell sound on every pass (first 3 seconds of a reception bell), with a built-in synthesized bell as backup
 - Conveyor-belt animation and round-end celebration screen
 - Works offline as a static site — no backend required
 
@@ -28,6 +30,7 @@ Open [http://localhost:5173](http://localhost:5173).
 | `npm run build` | Type-check and build for production |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
+| `npm run check` | Self-check for the round timing rules |
 
 ## Project structure
 
@@ -40,9 +43,11 @@ src/
     food/             # Conveyor & round-end food icons
     images/           # Wood panel textures
   components/         # UI components
-  constants/          # Game rules & theme tokens
-  hooks/              # Timer and bell audio logic
+  constants/rules.ts  # Game rules: hand sizes, speed presets, round schedule
+  hooks/              # Timer loop
+  bell.ts             # Shared audio context + bell playback
   App.tsx             # App shell and screen routing
+checks/               # Runnable assert checks (npm run check)
 ```
 
 ## Deploy

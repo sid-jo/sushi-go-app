@@ -1,0 +1,33 @@
+# sushi-go-app
+
+Interval timer for the Sushi Go! card game. Vite + React 19 + TypeScript + Tailwind v4, static site deployed on Vercel (https://sushi-go-timer.vercel.app/). No backend.
+
+**Add every change to the Changelog at the bottom of this file (date, what changed, and why). When a change adds, removes or alters a user-facing feature, update the Features section of README.md too.**
+
+- `npm run dev` / `npm run build` / `npm run lint` / `npm run check` (assert checks in `checks/`, run with Node's type stripping, Node ≥ 22.6)
+- GitHub: `sid-jo/sushi-go-app` (renamed from `sushi-go-reloaded`; old URLs redirect)
+
+## Conventions / gotchas
+
+- **Audio (Safari):** all sound goes through `src/bell.ts`, which holds ONE module-level `AudioContext`. Never create an `AudioContext` per component/round: Safari caps open contexts and only starts/resumes them inside a user gesture. Call `unlockAudio()` from tap handlers (Start game, Play); `ringBell()` is safe to call from the rAF loop. If the mp3 isn't decoded yet, a synthesized bell plays instead.
+- `PlayingScreen` is remounted per round (`key={currentRound}`); anything that must survive across rounds lives above it or at module level.
+- Colors are hard-coded hex in component styles. The palette is mirrored in `@theme` in `src/index.css`.
+
+## Roadmap (agreed order)
+
+1. Bell silent in Safari after first game: fix landed 2026-12-05, **pending a Safari check**
+2. ~~Bell rings n−1 times per round + speed presets~~ (done 2026-12-05, tune timings after playtesting)
+3. Built-in score keeping (per-player tap tiles, auto maki/pudding, final scoreboard)
+
+## Changelog
+
+### 2026-12-05
+- **Fix: bell silent in Safari after a game ends.** Cause: `useBellSound` created a new `AudioContext` on every round mount (never closed) and resumed it outside user gestures. Replaced with `src/bell.ts` (single shared context, unlocked on Start/Play taps, synthesized-bell fallback ported from the old `sushi_go_timer` repo). Deleted `src/hooks/useBellSound.ts`.
+- **Cleanup:** removed the unused `colors` export from `src/constants/theme.ts`; removed unused CSS animations (`spin-slow`, `wobble`, `card-pop`); removed the dangling `bob` class on round-end food images (no CSS existed for it, so there was no visual change).
+- **Rename:** local folder `sushi-go-reloaded` → `sushi-go-app`; `package.json` name `sushi-go-timer` → `sushi-go-app`; GitHub repo `sid-jo/sushi-go-reloaded` → `sid-jo/sushi-go-app` (local `origin` updated).
+- **Consolidation:** this folder is now the only development copy. The outdated clone `new_sushi_go/` was removed. The original `sushi_go_timer/` prototype was superseded (its synthesized bell was ported into `bell.ts`).
+- **README:** Features section updated for the bell fix.
+- **n − 1 bells per round:** the last card needs no countdown, so a round with n cards rings n − 1 times. On the final bell, the screen now holds for 1s so the last PASS! banner is visible (before, the round-end screen replaced it in the same frame).
+- **Speed presets:** the 1–10s slider is replaced by Chill / Normal / Fast / Insane. `buildSchedule(players, speed)` in `src/constants/rules.ts` returns each round's countdown lengths: the first `players` countdowns are slow (until each player's starting hand comes back to them), the rest fast, with a 3s minimum. The values are guesses to tune after playtesting, and the seconds aren't shown on the setup screen. `useTimer` now takes a `schedule` array, and the ring fills relative to the current countdown.
+- **Lint fixed:** rewrote the `useTimer` loop (no self-referencing `useCallback`) and made `PassIndicator` stateless (the keyed remount replays the CSS animation). `npm run lint` is clean.
+- Renamed `src/constants/theme.ts` → `rules.ts`; removed the slider CSS; added `npm run check` + `checks/rules.check.ts`.

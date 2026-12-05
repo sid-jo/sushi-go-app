@@ -23,7 +23,7 @@ export function TimerRing({ remaining, total, isRunning, bellsRung, totalBells }
       <div className="sushi-chip text-sm flex items-center gap-2" style={{ background: '#412009' }}>
         <span>Pass</span>
         <span className="text-xl" style={{ color: '#E5BE38' }}>
-          {bellsRung + 1}
+          {Math.min(bellsRung + 1, totalBells)}
         </span>
         <span style={{ color: '#AE99A0' }}>/ {totalBells}</span>
       </div>

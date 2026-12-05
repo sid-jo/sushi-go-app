@@ -1,23 +1,19 @@
-import { useState, useEffect } from 'react';
-import { cardsPerPlayer } from '../constants/theme';
+import { useState } from 'react';
+import { cardsPerPlayer, buildSchedule, SPEEDS, type Speed } from '../constants/rules';
 
 interface SetupProps {
-  onStart: (players: number, rounds: number, intervalSec: number) => void;
+  onStart: (players: number, rounds: number, speed: Speed) => void;
 }
-
-
 
 export function Setup({ onStart }: SetupProps) {
   const [players, setPlayers] = useState(4);
   const [rounds, setRounds] = useState(3);
-  const [interval, setInterval] = useState(6);
+  const [speed, setSpeed] = useState<Speed>('normal');
 
   const cards = cardsPerPlayer[players];
-
-  useEffect(() => {
-    const pct = ((interval - 1) / 9) * 100;
-    document.documentElement.style.setProperty('--pct', `${pct}%`);
-  }, [interval]);
+  const passes = cards - 1;
+  const roundMs = buildSchedule(players, speed).reduce((a, b) => a + b, 0);
+  const minutes = Math.max(1, Math.round((rounds * roundMs) / 60000));
 
   return (
     <div className="w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-6 relative z-10">
@@ -62,7 +58,7 @@ export function Setup({ onStart }: SetupProps) {
             ))}
           </div>
           <p className="text-xs font-semibold mt-2 text-center" style={{ color: '#920502' }}>
-            {cards} cards each · {cards} passes per round
+            {cards} cards each · {passes} passes per round
           </p>
         </section>
 
@@ -91,36 +87,32 @@ export function Setup({ onStart }: SetupProps) {
           </div>
         </section>
 
-        {/* Interval */}
+        {/* Speed — exact seconds are intentionally hidden */}
         <section>
-          <div className="flex justify-between items-baseline mb-2">
-            <label className="text-xs font-bold uppercase tracking-widest" style={{ color: '#412009' }}>
-              🛎️ Seconds per pass
-            </label>
-            <span
-              className="text-2xl font-bold px-3 py-0.5 rounded-full"
-              style={{
-                color: '#fff',
-                background: '#CC1529',
-                border: '2px solid #412009',
-              }}
-            >
-              {interval}s
-            </span>
+          <label className="block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#412009' }}>
+            🛎️ Speed
+          </label>
+          <div className="grid grid-cols-2 gap-2">
+            {(Object.keys(SPEEDS) as Speed[]).map(k => (
+              <button
+                key={k}
+                onClick={() => setSpeed(k)}
+                className="py-3 rounded-2xl text-lg font-bold transition-all duration-150 active:scale-95"
+                style={{
+                  background: speed === k ? '#E5BE38' : '#fff',
+                  color: '#412009',
+                  border: '3px solid #412009',
+                  boxShadow: speed === k ? '0 3px 0 #412009' : '0 2px 0 #412009',
+                  transform: speed === k ? 'translateY(-2px)' : 'none',
+                }}
+              >
+                {SPEEDS[k].emoji} {SPEEDS[k].label}
+              </button>
+            ))}
           </div>
-          <input
-            type="range"
-            min={1}
-            max={10}
-            step={1}
-            value={interval}
-            onChange={e => setInterval(Number(e.target.value))}
-            className="sushi-slider"
-          />
-          <div className="flex justify-between text-xs font-bold mt-1 px-1" style={{ color: '#412009' }}>
-            <span>fast 🏃</span>
-            <span>chill 🍵</span>
-          </div>
+          <p className="text-xs font-semibold mt-2 text-center" style={{ color: '#920502' }}>
+            Speeds up once your first hand comes back to you
+          </p>
         </section>
 
         {/* Summary */}
@@ -132,16 +124,16 @@ export function Setup({ onStart }: SetupProps) {
             color: '#412009',
           }}
         >
-          {rounds} round{rounds > 1 ? 's' : ''} · {cards} passes · {interval}s ={' '}
+          {rounds} round{rounds > 1 ? 's' : ''} · {passes} passes each ={' '}
           <span style={{ color: '#CC1529' }} className="font-bold">
-            ~{Math.round((rounds * cards * interval) / 60)} min
+            ~{minutes} min
           </span>
         </div>
       </div>
 
       {/* Start button */}
       <button
-        onClick={() => onStart(players, rounds, interval)}
+        onClick={() => onStart(players, rounds, speed)}
         className="w-full py-4 rounded-3xl text-2xl font-bold transition-all duration-150 active:translate-y-1 active:shadow-none"
         style={{
           background: '#CC1529',

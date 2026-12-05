@@ -1,30 +1,13 @@
-import { useState, useEffect, useRef } from 'react';
-
 interface PassIndicatorProps {
   triggerCount: number;
 }
 
 // Swipes a big "PASS!" pill across the screen every time the bell rings.
+// The key remounts the pill on each bell so the CSS animation replays; it ends
+// at opacity 0 off-screen, so no hide timer is needed.
 // No card art — that would mislead players about which card to actually pass.
 export function PassIndicator({ triggerCount }: PassIndicatorProps) {
-  const [visible, setVisible] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-  const prevCount = useRef(0);
-
-  useEffect(() => {
-    if (triggerCount > 0 && triggerCount !== prevCount.current) {
-      prevCount.current = triggerCount;
-      setVisible(true);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      timeoutRef.current = setTimeout(() => setVisible(false), 900);
-    }
-  }, [triggerCount]);
-
-  useEffect(() => () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-  }, []);
-
-  if (!visible) return null;
+  if (triggerCount === 0) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none overflow-hidden">
