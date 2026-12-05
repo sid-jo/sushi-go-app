@@ -9,6 +9,7 @@ Click [HERE](https://sushi-go-timer.vercel.app/) to give it a try!
 - Configurable players (2–5) and rounds (1–3)
 - Four speeds (Chill, Normal, Fast, Insane): passes start slower while players see each hand for the first time, then speed up once their starting hand comes back around
 - Reception-bell sound on each pass except the last card (when everyone holds one card, no countdown is needed), with a synthesized bell as backup
+- Built-in score keeping: after each round, tap each player's cards (food icons, nigiri-on-wasabi has its own tile, one tap for dumplings); the app works out sets, maki 1st/2nd and end-of-game pudding, and shows a scoresheet-style scoreboard with the winner. Optional player names; "skip scoring" for paper users
 - Conveyor-belt animation and round-end celebration screen
 - Works offline as a static site — no backend required
 
@@ -29,7 +30,7 @@ Open [http://localhost:5173](http://localhost:5173).
 | `npm run build` | Type-check and build for production |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
-| `npm run check` | Self-check for the round timing rules |
+| `npm run check` | Self-checks for the round timing and scoring rules |
 
 ## Project structure
 
@@ -43,6 +44,7 @@ src/
     images/           # Wood panel textures
   components/         # UI components
   constants/rules.ts  # Game rules: hand sizes, speed presets, round schedule
+  scoring.ts          # Card scoring, maki/pudding ties, winner
   hooks/              # Timer loop
   bell.ts             # Shared audio context + bell playback
   App.tsx             # App shell and screen routing

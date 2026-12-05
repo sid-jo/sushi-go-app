@@ -17,9 +17,9 @@ Interval timer for the Sushi Go! card game. Vite + React 19 + TypeScript + Tailw
 
 1. Bell silent in Safari after first game: fix landed 2026-12-05, **pending a Safari check**
 2. Bell rings n−1 times per round + speed presets: built 2026-12-05, **pending playtest** (then tune timings)
-3. Built-in score keeping (per-player tap tiles, auto maki/pudding, final scoreboard): plan below, not started
+3. Built-in score keeping (per-player tap tiles, auto maki/pudding, final scoreboard): built 2026-12-05, **pending playtest + rulebook check**
 
-## Plan: score keeping (agreed with the user, not yet built)
+## Plan: score keeping (built 2026-12-05; `src/scoring.ts`, `ScoreEntry.tsx`, `Scoreboard.tsx`)
 
 Goal: quick, intuitive tallying with minimal mental math and minimal taps. Layout should follow the user's paper scoresheet (players across; rows Round 1–3, pudding ±6, Total).
 
@@ -35,10 +35,10 @@ Goal: quick, intuitive tallying with minimal mental math and minimal taps. Layou
   - Maki: most = 6, second = 3. A tie for most splits 6 (rounded down) and awards no second; a tie for second splits 3.
   - Pudding: most +6, fewest −6, ties split (rounded down); no −6 in a 2-player game.
   - Winner tiebreak: most pudding.
-  - Edge cases (e.g. everyone tied on pudding) are unverified.
+  - Edge cases are unverified. Built as: everyone tied on pudding → nobody scores; no maki → no points; second place needs ≥1 maki.
 - **End of game:** scoreboard like the paper sheet, winner highlighted.
 - **Code:** scoring logic as a pure module plus a runnable assert check in `checks/` focused on maki/pudding tie-splitting. New score component; round-end and game-over flow in `App.tsx`.
-- **Open questions for the user (defaults in brackets):** player names (optional on setup, P1–P5 by default) [yes]; one person scores everyone vs passing the device [one person, one player at a time]; "skip scoring" button for paper users [yes].
+- **Open questions (built with the bracketed defaults; user hasn't confirmed):** player names (optional on setup, P1–P5 by default) [yes]; one person scores everyone vs passing the device [one person, one player at a time]; "skip scoring" button for paper users [yes].
 - Deferred: saving an in-progress game in localStorage.
 
 ## Changelog
@@ -52,5 +52,6 @@ Goal: quick, intuitive tallying with minimal mental math and minimal taps. Layou
 - **n − 1 bells per round:** the last card needs no countdown, so a round with n cards rings n − 1 times. On the final bell, the screen now holds for 1s so the last PASS! banner is visible (before, the round-end screen replaced it in the same frame).
 - **Speed presets:** the 1–10s slider is replaced by Chill / Normal / Fast / Insane. `buildSchedule(players, speed)` in `src/constants/rules.ts` returns each round's countdown lengths: the first `players` countdowns are slow (until each player's starting hand comes back to them), the rest fast, with a 3s minimum. The values are guesses to tune after playtesting, and the seconds aren't shown on the setup screen. `useTimer` now takes a `schedule` array, and the ring fills relative to the current countdown.
 - **Lint fixed:** rewrote the `useTimer` loop (no self-referencing `useCallback`) and made `PassIndicator` stateless (the keyed remount replays the CSS animation). `npm run lint` is clean.
+- **Score keeping (roadmap #3):** after each round a scoring screen (one player at a time, tap tiles, − to undo, live round score per player, maki pending until every player is reached), then a scoresheet-style `Scoreboard` on the round-end and game-over screens (pudding ±6 at the end, winner 👑 with pudding tiebreak). Optional names on setup (blank → P1–P5). "Skip scoring" turns scoring off for the rest of that game. Pure logic in `src/scoring.ts`, checked by `checks/scoring.check.ts` (added to `npm run check`). Why: the agreed plan, to replace paper tallying.
 - Renamed `src/constants/theme.ts` → `rules.ts`; removed the slider CSS; added `npm run check` + `checks/rules.check.ts`.
 - **Fix: Vercel build failing** (`TS6133: 'minutes' is declared but never read` in `Setup.tsx`). Removed the leftover game-length estimate (it was no longer shown after the speed presets landed).

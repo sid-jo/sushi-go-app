@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { cardsPerPlayer, SPEEDS, type Speed } from '../constants/rules';
 
 interface SetupProps {
-  onStart: (players: number, rounds: number, speed: Speed) => void;
+  onStart: (players: number, rounds: number, speed: Speed, names: string[]) => void;
 }
 
 export function Setup({ onStart }: SetupProps) {
   const [players, setPlayers] = useState(4);
   const [rounds, setRounds] = useState(3);
   const [speed, setSpeed] = useState<Speed>('normal');
+  const [names, setNames] = useState(['', '', '', '', '']);
 
   const cards = cardsPerPlayer[players];
   const passes = cards - 1;
@@ -58,6 +59,21 @@ export function Setup({ onStart }: SetupProps) {
           <p className="text-xs font-semibold mt-2 text-center" style={{ color: '#920502' }}>
             {cards} cards each · {passes} passes per round
           </p>
+          {/* Optional names for the scoreboard */}
+          <div className="grid gap-1.5 mt-3" style={{ gridTemplateColumns: `repeat(${players}, 1fr)` }}>
+            {names.slice(0, players).map((n, i) => (
+              <input
+                key={i}
+                value={n}
+                maxLength={10}
+                placeholder={`P${i + 1}`}
+                aria-label={`Player ${i + 1} name`}
+                onChange={e => setNames(ns => ns.map((x, j) => (j === i ? e.target.value : x)))}
+                className="min-w-0 py-1.5 px-1 rounded-xl text-sm font-bold text-center outline-none"
+                style={{ background: '#fff', color: '#412009', border: '2px solid #412009' }}
+              />
+            ))}
+          </div>
         </section>
 
         {/* Rounds */}
@@ -113,7 +129,7 @@ export function Setup({ onStart }: SetupProps) {
 
       {/* Start button */}
       <button
-        onClick={() => onStart(players, rounds, speed)}
+        onClick={() => onStart(players, rounds, speed, names.slice(0, players).map((n, i) => n.trim() || `P${i + 1}`))}
         className="w-full py-4 rounded-3xl text-2xl font-bold transition-all duration-150 active:translate-y-1 active:shadow-none"
         style={{
           background: '#CC1529',

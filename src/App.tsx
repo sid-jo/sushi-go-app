@@ -5,17 +5,21 @@ import { Controls } from './components/Controls';
 import { PassIndicator } from './components/PassIndicator';
 import { ConveyorBelt } from './components/ConveyorBelt';
 import { WoodPanel } from './components/WoodPanel';
+import { ScoreEntry } from './components/ScoreEntry';
+import { Scoreboard } from './components/Scoreboard';
+import type { Tally } from './scoring';
 import { useTimer } from './hooks/useTimer';
 import { unlockAudio, ringBell } from './bell';
 import { buildSchedule, type Speed } from './constants/rules';
 import { FOODS } from './assets/food';
 
-type Phase = 'setup' | 'playing' | 'roundEnd' | 'gameOver';
+type Phase = 'setup' | 'playing' | 'scoring' | 'roundEnd' | 'gameOver';
 
 interface GameConfig {
   players: number;
   rounds: number;
   speed: Speed;
+  names: string[];
 }
 
 // ─── Playing Screen ──────────────────────────────────────────────────────────
@@ -109,9 +113,11 @@ function PlayingScreen({
 
 function RoundEndScreen({
   round,
+  scoreboard,
   onNextRound,
 }: {
   round: number;
+  scoreboard?: React.ReactNode;
   onNextRound: () => void;
 }) {
   return (
@@ -170,9 +176,11 @@ function RoundEndScreen({
           })}
       </div>
 
-      <p className="text-base font-semibold" style={{ color: '#412009' }}>
-        Score your cards, deal the next round.
-      </p>
+      {scoreboard ?? (
+        <p className="text-base font-semibold" style={{ color: '#412009' }}>
+          Score your cards, deal the next round.
+        </p>
+      )}
 
       <button
         onClick={onNextRound}
@@ -192,14 +200,16 @@ function RoundEndScreen({
 
 // ─── Game Over Screen ─────────────────────────────────────────────────────────
 
-function GameOverScreen({ onHome }: { onHome: () => void }) {
+function GameOverScreen({ scoreboard, onHome }: { scoreboard?: React.ReactNode; onHome: () => void }) {
   return (
     <div className="w-full max-w-md mx-auto px-5 py-12 flex flex-col items-center gap-8 text-center relative z-10">
       <h2 className="sushi-logo text-6xl m-0">GAME OVER!</h2>
 
-      <p className="text-base font-semibold" style={{ color: '#412009' }}>
-        Thanks for playing — tally those pudding points!
-      </p>
+      {scoreboard ?? (
+        <p className="text-base font-semibold" style={{ color: '#412009' }}>
+          Thanks for playing — tally those pudding points!
+        </p>
+      )}
 
       <button
         onClick={onHome}
@@ -221,19 +231,36 @@ function GameOverScreen({ onHome }: { onHome: () => void }) {
 
 export default function App() {
   const [phase, setPhase] = useState<Phase>('setup');
-  const [config, setConfig] = useState<GameConfig>({ players: 4, rounds: 3, speed: 'normal' });
+  const [config, setConfig] = useState<GameConfig>({ players: 4, rounds: 3, speed: 'normal', names: [] });
   const [currentRound, setCurrentRound] = useState(1);
+  // scores[r][p] = player p's cards in round r; scoring turns off for the game if skipped
+  const [scores, setScores] = useState<Tally[][]>([]);
+  const [scoring, setScoring] = useState(true);
 
-  const handleStart = useCallback((players: number, rounds: number, speed: Speed) => {
+  const handleStart = useCallback((players: number, rounds: number, speed: Speed, names: string[]) => {
     unlockAudio(); // Start tap: begin loading the bell so round 1's first bell isn't the fallback
-    setConfig({ players, rounds, speed });
+    setConfig({ players, rounds, speed, names });
     setCurrentRound(1);
+    setScores([]);
+    setScoring(true);
     setPhase('playing');
   }, []);
 
+  const lastRound = currentRound >= config.rounds;
   const handleRoundComplete = useCallback(() => {
-    setPhase(currentRound >= config.rounds ? 'gameOver' : 'roundEnd');
-  }, [currentRound, config.rounds]);
+    setPhase(scoring ? 'scoring' : lastRound ? 'gameOver' : 'roundEnd');
+  }, [scoring, lastRound]);
+  const handleScored = useCallback((tallies: Tally[]) => {
+    setScores(s => [...s, tallies]);
+    setPhase(lastRound ? 'gameOver' : 'roundEnd');
+  }, [lastRound]);
+  const handleSkipScoring = useCallback(() => {
+    setScoring(false);
+    setPhase(lastRound ? 'gameOver' : 'roundEnd');
+  }, [lastRound]);
+  const scoreboard = scoring && scores.length > 0
+    ? <Scoreboard names={config.names} rounds={scores} final={phase === 'gameOver'} />
+    : undefined;
   const handleNextRound = useCallback(() => {
     setCurrentRound(r => r + 1);
     setPhase('playing');
@@ -269,14 +296,25 @@ export default function App() {
             />
           )}
 
+          {phase === 'scoring' && (
+            <ScoreEntry
+              key={currentRound}
+              round={currentRound}
+              names={config.names}
+              onDone={handleScored}
+              onSkip={handleSkipScoring}
+            />
+          )}
+
           {phase === 'roundEnd' && (
             <RoundEndScreen
               round={currentRound}
+              scoreboard={scoreboard}
               onNextRound={handleNextRound}
             />
           )}
 
-          {phase === 'gameOver' && <GameOverScreen onHome={handleHome} />}
+          {phase === 'gameOver' && <GameOverScreen scoreboard={scoreboard} onHome={handleHome} />}
         </main>
 
         <WoodPanel thickness={28} orientation="vertical" />

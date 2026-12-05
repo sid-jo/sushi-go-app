@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "check": "node --experimental-strip-types checks/rules.check.ts",
+    "check": "node --experimental-strip-types checks/rules.check.ts && node --experimental-strip-types checks/scoring.check.ts",
     "preview": "vite preview"
   },
   "dependencies": {
