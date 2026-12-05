@@ -8,8 +8,7 @@ Click [HERE](https://sushi-go-timer.vercel.app/) to give it a try!
 
 - Configurable players (2–5) and rounds (1–3)
 - Four speeds (Chill, Normal, Fast, Insane): passes start slower while players see each hand for the first time, then speed up once their starting hand comes back around
-- Bell rings once per pass, skipping the last card (no countdown needed when everyone holds one card)
-- Bell sound on every pass (first 3 seconds of a reception bell), with a built-in synthesized bell as backup
+- Reception-bell sound on each pass except the last card (when everyone holds one card, no countdown is needed), with a synthesized bell as backup
 - Conveyor-belt animation and round-end celebration screen
 - Works offline as a static site — no backend required
 

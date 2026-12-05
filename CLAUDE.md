@@ -16,8 +16,30 @@ Interval timer for the Sushi Go! card game. Vite + React 19 + TypeScript + Tailw
 ## Roadmap (agreed order)
 
 1. Bell silent in Safari after first game: fix landed 2026-12-05, **pending a Safari check**
-2. ~~Bell rings n−1 times per round + speed presets~~ (done 2026-12-05, tune timings after playtesting)
-3. Built-in score keeping (per-player tap tiles, auto maki/pudding, final scoreboard)
+2. Bell rings n−1 times per round + speed presets: built 2026-12-05, **pending playtest** (then tune timings)
+3. Built-in score keeping (per-player tap tiles, auto maki/pudding, final scoreboard): plan below, not started
+
+## Plan: score keeping (agreed with the user, not yet built)
+
+Goal: quick, intuitive tallying with minimal mental math and minimal taps. Layout should follow the user's paper scoresheet (players across; rows Round 1–3, pudding ±6, Total).
+
+- **Entry (after each round):** one player at a time, using the `FOODS` PNGs as tap tiles. Tap adds 1; a small − undoes it. Each player's round score updates live.
+  - Tempura: count pairs → 5 each
+  - Sashimi: count sets of 3 → 10 each
+  - Dumplings: one-tap selector 0/1/2/3/4/5+ → 0/1/3/6/10/15
+  - Nigiri: 6 tiles (egg 1, salmon 2, squid 3, and each on wasabi ×3), so no wasabi math
+  - Maki: count roll icons; app computes 1st/2nd across players
+  - Pudding: count cards; carried across rounds, ±6 applied at game end
+  - Maki/pudding show as "pending" until every player is entered
+- **Rules (original Sushi Go; user still to confirm against the rulebook):**
+  - Maki: most = 6, second = 3. A tie for most splits 6 (rounded down) and awards no second; a tie for second splits 3.
+  - Pudding: most +6, fewest −6, ties split (rounded down); no −6 in a 2-player game.
+  - Winner tiebreak: most pudding.
+  - Edge cases (e.g. everyone tied on pudding) are unverified.
+- **End of game:** scoreboard like the paper sheet, winner highlighted.
+- **Code:** scoring logic as a pure module plus a runnable assert check in `checks/` focused on maki/pudding tie-splitting. New score component; round-end and game-over flow in `App.tsx`.
+- **Open questions for the user (defaults in brackets):** player names (optional on setup, P1–P5 by default) [yes]; one person scores everyone vs passing the device [one person, one player at a time]; "skip scoring" button for paper users [yes].
+- Deferred: saving an in-progress game in localStorage.
 
 ## Changelog
 
@@ -25,7 +47,7 @@ Interval timer for the Sushi Go! card game. Vite + React 19 + TypeScript + Tailw
 - **Fix: bell silent in Safari after a game ends.** Cause: `useBellSound` created a new `AudioContext` on every round mount (never closed) and resumed it outside user gestures. Replaced with `src/bell.ts` (single shared context, unlocked on Start/Play taps, synthesized-bell fallback ported from the old `sushi_go_timer` repo). Deleted `src/hooks/useBellSound.ts`.
 - **Cleanup:** removed the unused `colors` export from `src/constants/theme.ts`; removed unused CSS animations (`spin-slow`, `wobble`, `card-pop`); removed the dangling `bob` class on round-end food images (no CSS existed for it, so there was no visual change).
 - **Rename:** local folder `sushi-go-reloaded` → `sushi-go-app`; `package.json` name `sushi-go-timer` → `sushi-go-app`; GitHub repo `sid-jo/sushi-go-reloaded` → `sid-jo/sushi-go-app` (local `origin` updated).
-- **Consolidation:** this folder is now the only development copy. The outdated clone `new_sushi_go/` was removed. The original `sushi_go_timer/` prototype was superseded (its synthesized bell was ported into `bell.ts`).
+- **Consolidation:** this folder is now the only development copy. The outdated clone `new_sushi_go/` was removed. The original `sushi_go_timer/` prototype was deleted (its synthesized bell was ported into `bell.ts`; its GitHub repo no longer exists).
 - **README:** Features section updated for the bell fix.
 - **n − 1 bells per round:** the last card needs no countdown, so a round with n cards rings n − 1 times. On the final bell, the screen now holds for 1s so the last PASS! banner is visible (before, the round-end screen replaced it in the same frame).
 - **Speed presets:** the 1–10s slider is replaced by Chill / Normal / Fast / Insane. `buildSchedule(players, speed)` in `src/constants/rules.ts` returns each round's countdown lengths: the first `players` countdowns are slow (until each player's starting hand comes back to them), the rest fast, with a 3s minimum. The values are guesses to tune after playtesting, and the seconds aren't shown on the setup screen. `useTimer` now takes a `schedule` array, and the ring fills relative to the current countdown.
