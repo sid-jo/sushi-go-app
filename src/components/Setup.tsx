@@ -110,25 +110,7 @@ export function Setup({ onStart }: SetupProps) {
               </button>
             ))}
           </div>
-          <p className="text-xs font-semibold mt-2 text-center" style={{ color: '#920502' }}>
-            Speeds up once your first hand comes back to you
-          </p>
         </section>
-
-        {/* Summary */}
-        <div
-          className="text-center text-sm font-semibold rounded-2xl px-4 py-2"
-          style={{
-            background: '#fff',
-            border: '2px dashed #412009',
-            color: '#412009',
-          }}
-        >
-          {rounds} round{rounds > 1 ? 's' : ''} · {passes} passes each ={' '}
-          <span style={{ color: '#CC1529' }} className="font-bold">
-            ~{minutes} min
-          </span>
-        </div>
       </div>
 
       {/* Start button */}
@@ -143,7 +125,7 @@ export function Setup({ onStart }: SetupProps) {
           letterSpacing: '0.05em',
         }}
       >
-        START THE BELT 🛎️
+        START THE BELT
       </button>
 
     </div>
