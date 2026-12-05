@@ -1,6 +1,6 @@
-# Sushi Go! Timer
+# 🍣 Sushi Go! Timer
 
-A themed interval timer for [Sushi Go!](https://gamewright.com/product/Sushi-Go) that rings a service bell at each pass so players know when to hand their cards — no GM needed.
+In [Sushi Go!](https://gamewright.com/product/Sushi-Go), play involves everyone picking cards and passing their hands around to other players to make sets and score points. Normally, someone has to play "conveyor-belt operator" and direct when players have chosen their cards and when to pass to the next player. This is something I found quite tedious, ruining the flow and intensity of the mechanism. 
 
 Click [HERE](https://sushi-go-timer.vercel.app/) to give it a try!
 
