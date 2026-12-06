@@ -92,11 +92,11 @@ export function ScoreEntry({
                 className="w-full rounded-2xl p-1 pb-2 flex flex-col items-center active:scale-95 transition-transform"
                 style={{ background: n ? '#fff' : '#fffdf6', border: '3px solid #412009', color: '#412009' }}
               >
-                <div className="relative h-12 w-12">
+                <div className="relative h-14 w-14">
                   {tile.wasabi && (
-                    <img src={IMG.Wasabi} alt="" className="absolute h-9 w-9 -left-2 bottom-0 object-contain" />
+                    <img src={IMG.Wasabi} alt="" className="absolute h-10 w-10 -left-3 bottom-0 object-contain" />
                   )}
-                  <img src={tile.img} alt="" className="relative h-12 w-12 object-contain" />
+                  <img src={tile.img} alt="" className="relative h-14 w-14 object-contain" />
                 </div>
                 <span className="text-sm font-bold leading-tight">{tile.label}</span>
                 <span className="text-[10px] font-semibold leading-tight" style={{ color: '#920502' }}>{tile.hint}</span>

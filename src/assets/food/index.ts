@@ -1,13 +1,13 @@
-// Vector sprites traced from the PNG cutouts beside them (image-to-svg skill), transparent backgrounds.
-import dumpling from './dumpling.svg';
-import egg from './egg.svg';
-import maki from './maki.svg';
-import pudding from './pudding.svg';
-import salmon from './salmon.svg';
-import sashimi from './sashimi.svg';
-import squid from './squid.svg';
-import tempura from './tempura.svg';
-import wasabi from './wasabi.svg';
+// Sprites: the PNG art beside them, scaled to the same visible area on a 256px transparent square (WebP).
+import dumpling from './dumpling.webp';
+import egg from './egg.webp';
+import maki from './maki.webp';
+import pudding from './pudding.webp';
+import salmon from './salmon.webp';
+import sashimi from './sashimi.webp';
+import squid from './squid.webp';
+import tempura from './tempura.webp';
+import wasabi from './wasabi.webp';
 
 export interface FoodItem {
   name: string;
