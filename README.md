@@ -10,7 +10,7 @@ Click [HERE](https://sushi-go-timer.vercel.app/) to give it a try!
 - Four speeds (Chill, Normal, Fast, Insane): passes start slower while players see each hand for the first time, then speed up once their starting hand comes back around
 - Reception-bell sound on each pass except the last card (when everyone holds one card, no countdown is needed), with a synthesized bell as backup
 - Built-in score keeping: after each round, tap each player's cards (food icons, nigiri-on-wasabi has its own tile, one tap for dumplings); the app works out sets, maki 1st/2nd and end-of-game pudding, and shows a scoresheet-style scoreboard with the winner. Optional player names; "skip scoring" for paper users
-- Conveyor-belt animation and round-end celebration screen
+- Conveyor-belt animation and round-end celebration screen, with vector (SVG) food sprites on transparent backgrounds: egg, salmon and squid nigiri, maki, sashimi, tempura, dumpling, wasabi, pudding and chopsticks
 - Works offline as a static site — no backend required
 
 ## Quick start
@@ -40,7 +40,7 @@ public/
   favicon.svg         # Tab icon
 src/
   assets/
-    food/             # Conveyor & round-end food icons
+    food/             # Food sprites (SVG) for the conveyor, round-end plate and score tiles
     images/           # Wood panel textures
   components/         # UI components
   constants/rules.ts  # Game rules: hand sizes, speed presets, round schedule

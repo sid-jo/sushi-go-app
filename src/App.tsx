@@ -151,8 +151,8 @@ function RoundEndScreen({
       >
           {FOODS.map((f, i) => {
             const angle = (i / FOODS.length) * Math.PI * 2 - Math.PI / 2;
-            const radius = 88;
-            const size = 92;
+            const radius = 98;
+            const size = 70;
             const cx = 150 + Math.cos(angle) * radius - size / 2;
             const cy = 150 + Math.sin(angle) * radius - size / 2;
             const rot = ((i * 53) % 40) - 20;

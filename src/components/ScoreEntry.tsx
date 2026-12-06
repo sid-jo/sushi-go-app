@@ -9,12 +9,12 @@ const TILES: { key: Counted; label: string; hint: string; img: string; wasabi?: 
   { key: 'tempura', label: 'Tempura', hint: '5 per pair', img: IMG.Tempura },
   { key: 'sashimi', label: 'Sashimi', hint: '10 per 3', img: IMG.Sashimi },
   { key: 'maki', label: 'Maki', hint: 'roll icons', img: IMG.Maki },
-  { key: 'egg', label: 'Egg', hint: '1', img: IMG.Nigiri },
-  { key: 'salmon', label: 'Salmon', hint: '2', img: IMG.Nigiri },
-  { key: 'squid', label: 'Squid', hint: '3', img: IMG.Nigiri },
-  { key: 'eggW', label: 'Egg', hint: 'wasabi · 3', img: IMG.Nigiri, wasabi: true },
-  { key: 'salmonW', label: 'Salmon', hint: 'wasabi · 6', img: IMG.Nigiri, wasabi: true },
-  { key: 'squidW', label: 'Squid', hint: 'wasabi · 9', img: IMG.Nigiri, wasabi: true },
+  { key: 'egg', label: 'Egg', hint: '1', img: IMG.Egg },
+  { key: 'salmon', label: 'Salmon', hint: '2', img: IMG.Salmon },
+  { key: 'squid', label: 'Squid', hint: '3', img: IMG.Squid },
+  { key: 'eggW', label: 'Egg', hint: 'wasabi · 3', img: IMG.Egg, wasabi: true },
+  { key: 'salmonW', label: 'Salmon', hint: 'wasabi · 6', img: IMG.Salmon, wasabi: true },
+  { key: 'squidW', label: 'Squid', hint: 'wasabi · 9', img: IMG.Squid, wasabi: true },
   { key: 'pudding', label: 'Pudding', hint: 'game end', img: IMG.Pudding },
 ];
 
