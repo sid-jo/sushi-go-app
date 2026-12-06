@@ -90,7 +90,7 @@ export function Setup({ onStart }: SetupProps) {
             {/* Track with a notch per speed (the range input on top is transparent except its thumb) */}
             <div
               className="absolute top-1/2 -translate-y-1/2 h-3.5 rounded-full"
-              style={{ left: THUMB / 2, right: THUMB / 2, background: '#fff', border: '3px solid #412009' }}
+              style={{ left: THUMB / 2 - 10, right: THUMB / 2 - 10, background: '#fff', border: '3px solid #412009' }}
             />
             {SPEED_KEYS.map((k, i) => (
               <span
