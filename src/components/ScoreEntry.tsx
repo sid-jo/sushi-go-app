@@ -79,7 +79,7 @@ export function ScoreEntry({
         ))}
       </div>
       <p className="text-xs font-semibold text-center -mt-2" style={{ color: '#fff', textShadow: '0 1px 2px #000' }}>
-        {allSeen ? 'Maki included · pudding counts at game end' : 'Maki pending until everyone is entered'}
+        {allSeen ? 'Maki included · pudding counts at game end' : ''}
       </p>
 
       <div className="rounded-3xl p-3 grid grid-cols-3 gap-2" style={panel}>

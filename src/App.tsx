@@ -281,7 +281,7 @@ export default function App() {
 
       {/* Playfield framed by vertical bamboo/wood tin panels on left & right */}
       <div className="flex-1 flex w-full">
-        <WoodPanel thickness={28} orientation="vertical" />
+        <WoodPanel thickness={28} />
 
         <main className="flex-1 flex flex-col items-center justify-start py-6 min-w-0">
           {phase === 'setup' && <Setup onStart={handleStart} />}
@@ -317,7 +317,7 @@ export default function App() {
           {phase === 'gameOver' && <GameOverScreen scoreboard={scoreboard} onHome={handleHome} />}
         </main>
 
-        <WoodPanel thickness={28} orientation="vertical" />
+        <WoodPanel thickness={28} />
       </div>
     </div>
   );
