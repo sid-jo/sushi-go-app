@@ -11,15 +11,19 @@ export const emptyTally = (): Tally =>
 
 export const DUMPLING_POINTS = [0, 1, 3, 6, 10, 15];
 
-// Everything except maki (relative to other players) and pudding (game end).
+// Points per category, except maki (relative to other players) and pudding (game end).
+export function breakdown(t: Tally) {
+  return {
+    nigiri: t.egg + 2 * t.salmon + 3 * t.squid + 3 * (t.eggW + 2 * t.salmonW + 3 * t.squidW),
+    tempura: Math.floor(t.tempura / 2) * 5,
+    sashimi: Math.floor(t.sashimi / 3) * 10,
+    dumpling: DUMPLING_POINTS[Math.min(t.dumpling, 5)],
+  };
+}
+
 export function baseScore(t: Tally): number {
-  return (
-    Math.floor(t.tempura / 2) * 5 +
-    Math.floor(t.sashimi / 3) * 10 +
-    DUMPLING_POINTS[Math.min(t.dumpling, 5)] +
-    t.egg + 2 * t.salmon + 3 * t.squid +
-    3 * (t.eggW + 2 * t.salmonW + 3 * t.squidW)
-  );
+  const b = breakdown(t);
+  return b.nigiri + b.tempura + b.sashimi + b.dumpling;
 }
 
 const count = (xs: number[], v: number) => xs.filter(x => x === v).length;

@@ -1,6 +1,6 @@
 // Run: npm run check
 import assert from 'node:assert/strict';
-import { baseScore, emptyTally, makiPoints, puddingPoints, gameResult, type Tally } from '../src/scoring.ts';
+import { baseScore, breakdown, emptyTally, makiPoints, puddingPoints, gameResult, type Tally } from '../src/scoring.ts';
 
 const t = (o: Partial<Tally>): Tally => ({ ...emptyTally(), ...o });
 
@@ -10,6 +10,7 @@ assert.equal(baseScore(t({ sashimi: 5 })), 10);
 assert.equal(baseScore(t({ dumpling: 4 })), 10);
 assert.equal(baseScore(t({ dumpling: 9 })), 15);
 assert.equal(baseScore(t({ egg: 1, salmon: 1, squid: 1, squidW: 1 })), 1 + 2 + 3 + 9);
+assert.deepEqual(breakdown(t({ salmonW: 1, tempura: 4, sashimi: 2, dumpling: 2 })), { nigiri: 6, tempura: 10, sashimi: 0, dumpling: 3 });
 
 // Maki
 assert.deepEqual(makiPoints([5, 3, 1]), [6, 3, 0]);

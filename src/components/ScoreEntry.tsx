@@ -55,7 +55,7 @@ export function ScoreEntry({
   return (
     <div className="w-full max-w-md mx-auto px-4 py-4 flex flex-col gap-4 relative z-10">
       <div className="text-center">
-        <span className="sushi-chip text-sm">🧮 Round {round} scoring</span>
+        <span className="sushi-chip text-sm"> Round {round} scoring</span>
       </div>
 
       {/* Player tabs with live round scores */}
