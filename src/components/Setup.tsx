@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { cardsPerPlayer, SPEEDS, type Speed } from '../constants/rules';
+import { SPEEDS, type Speed } from '../constants/rules';
 
 interface SetupProps {
-  onStart: (players: number, rounds: number, speed: Speed, names: string[]) => void;
+  onStart: (players: number, speed: Speed, names: string[]) => void;
 }
+
+const SPEED_KEYS = Object.keys(SPEEDS) as Speed[];
+const THUMB = 34; // px, keep in sync with .speed-slider thumb in index.css
+// Center of notch i along the slider (the thumb's center travels THUMB/2 … 100% − THUMB/2)
+const notch = (i: number) => `calc(${THUMB / 2}px + ${i / (SPEED_KEYS.length - 1)} * (100% - ${THUMB}px))`;
 
 export function Setup({ onStart }: SetupProps) {
   const [players, setPlayers] = useState(4);
-  const [rounds, setRounds] = useState(3);
   const [speed, setSpeed] = useState<Speed>('normal');
   const [names, setNames] = useState(['', '', '', '', '']);
-
-  const cards = cardsPerPlayer[players];
-  const passes = cards - 1;
 
   return (
     <div className="w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-6 relative z-10">
@@ -56,47 +57,26 @@ export function Setup({ onStart }: SetupProps) {
               </button>
             ))}
           </div>
-          <p className="text-xs font-semibold mt-2 text-center" style={{ color: '#920502' }}>
-            {cards} cards each · {passes} passes per round
-          </p>
-          {/* Optional names for the scoreboard */}
-          <div className="grid gap-1.5 mt-3" style={{ gridTemplateColumns: `repeat(${players}, 1fr)` }}>
+          {/* Optional names for the scoreboard: one row per player */}
+          <div className="flex flex-col gap-2 mt-3">
             {names.slice(0, players).map((n, i) => (
-              <input
-                key={i}
-                value={n}
-                maxLength={10}
-                placeholder={`P${i + 1}`}
-                aria-label={`Player ${i + 1} name`}
-                onChange={e => setNames(ns => ns.map((x, j) => (j === i ? e.target.value : x)))}
-                className="min-w-0 py-1.5 px-1 rounded-xl text-sm font-bold text-center outline-none"
-                style={{ background: '#fff', color: '#412009', border: '2px solid #412009' }}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Rounds */}
-        <section>
-          <label className="block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#412009' }}>
-            🍱 Rounds
-          </label>
-          <div className="flex gap-2">
-            {[1, 2, 3].map(n => (
-              <button
-                key={n}
-                onClick={() => setRounds(n)}
-                className="flex-1 py-3 rounded-2xl text-lg font-bold transition-all duration-150 active:scale-95"
-                style={{
-                  background: rounds === n ? '#3CBBB1' : '#fff',
-                  color: rounds === n ? '#fff' : '#412009',
-                  border: '3px solid #412009',
-                  boxShadow: rounds === n ? '0 3px 0 #412009' : '0 2px 0 #412009',
-                  transform: rounds === n ? 'translateY(-2px)' : 'none',
-                }}
-              >
-                {n}
-              </button>
+              <label key={i} className="flex items-center gap-2">
+                <span
+                  className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm font-bold"
+                  style={{ background: '#CC1529', color: '#fff', border: '2px solid #412009' }}
+                >
+                  {i + 1}
+                </span>
+                <input
+                  value={n}
+                  maxLength={12}
+                  placeholder={`Player ${i + 1}`}
+                  aria-label={`Player ${i + 1} name`}
+                  onChange={e => setNames(ns => ns.map((x, j) => (j === i ? e.target.value : x)))}
+                  className="flex-1 min-w-0 py-2 px-3 rounded-xl text-base font-bold outline-none"
+                  style={{ background: '#fff', color: '#412009', border: '2px solid #412009' }}
+                />
+              </label>
             ))}
           </div>
         </section>
@@ -106,21 +86,42 @@ export function Setup({ onStart }: SetupProps) {
           <label className="block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#412009' }}>
             🛎️ Speed
           </label>
-          <div className="grid grid-cols-2 gap-2">
-            {(Object.keys(SPEEDS) as Speed[]).map(k => (
+          <div className="relative mx-1" style={{ height: THUMB }}>
+            {/* Track with a notch per speed (the range input on top is transparent except its thumb) */}
+            <div
+              className="absolute top-1/2 -translate-y-1/2 h-3.5 rounded-full"
+              style={{ left: THUMB / 2, right: THUMB / 2, background: '#fff', border: '3px solid #412009' }}
+            />
+            {SPEED_KEYS.map((k, i) => (
+              <span
+                key={k}
+                className="absolute top-1/2 w-2 h-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{ left: notch(i), background: '#412009' }}
+              />
+            ))}
+            <input
+              type="range"
+              min={0}
+              max={SPEED_KEYS.length - 1}
+              step={1}
+              value={SPEED_KEYS.indexOf(speed)}
+              onChange={e => setSpeed(SPEED_KEYS[+e.target.value])}
+              aria-label="Speed"
+              aria-valuetext={SPEEDS[speed].label}
+              className="speed-slider absolute inset-0 w-full"
+            />
+          </div>
+          {/* Labels under the notches; tapping one also selects it */}
+          <div className="relative mx-1 h-10 mt-1">
+            {SPEED_KEYS.map((k, i) => (
               <button
                 key={k}
                 onClick={() => setSpeed(k)}
-                className="py-3 rounded-2xl text-lg font-bold transition-all duration-150 active:scale-95"
-                style={{
-                  background: speed === k ? '#E5BE38' : '#fff',
-                  color: '#412009',
-                  border: '3px solid #412009',
-                  boxShadow: speed === k ? '0 3px 0 #412009' : '0 2px 0 #412009',
-                  transform: speed === k ? 'translateY(-2px)' : 'none',
-                }}
+                className="absolute -translate-x-1/2 flex flex-col items-center leading-tight transition-all"
+                style={{ left: notch(i), color: '#412009', opacity: speed === k ? 1 : 0.55, fontWeight: 700 }}
               >
-                {SPEEDS[k].emoji} {SPEEDS[k].label}
+                <span className="text-lg">{SPEEDS[k].emoji}</span>
+                <span className={speed === k ? 'text-sm' : 'text-xs'}>{SPEEDS[k].label}</span>
               </button>
             ))}
           </div>
@@ -129,7 +130,7 @@ export function Setup({ onStart }: SetupProps) {
 
       {/* Start button */}
       <button
-        onClick={() => onStart(players, rounds, speed, names.slice(0, players).map((n, i) => n.trim() || `P${i + 1}`))}
+        onClick={() => onStart(players, speed, names.slice(0, players).map((n, i) => n.trim() || `P${i + 1}`))}
         className="w-full py-4 rounded-3xl text-2xl font-bold transition-all duration-150 active:translate-y-1 active:shadow-none"
         style={{
           background: '#CC1529',

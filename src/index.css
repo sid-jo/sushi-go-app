@@ -192,3 +192,36 @@ body {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+/* ─── Speed slider (Setup) ─────────────────────────────────────────────────
+   Native range input: snaps to the 4 speeds by itself. Its track is transparent;
+   the visible track and notches are drawn behind it in Setup.tsx. */
+.speed-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.speed-slider:focus { outline: none; }
+.speed-slider::-webkit-slider-runnable-track { height: 34px; background: transparent; }
+.speed-slider::-moz-range-track { height: 34px; background: transparent; }
+.speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: #E5BE38;
+  border: 3px solid #412009;
+  box-shadow: 0 3px 0 #412009;
+}
+.speed-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #E5BE38;
+  border: 3px solid #412009;
+  box-shadow: 0 3px 0 #412009;
+}
+.speed-slider:focus-visible::-webkit-slider-thumb { outline: 3px solid #3CBBB1; outline-offset: 2px; }

@@ -6,8 +6,8 @@ Click [HERE](https://sushi-go-timer.vercel.app/) to give it a try!
 
 ## Features
 
-- Configurable players (2–5) and rounds (1–3)
-- Four speeds (Chill, Normal, Fast, Insane): passes start slower while players see each hand for the first time, then speed up once their starting hand comes back around
+- 2–5 players, each with an optional name; every game is the full 3 rounds
+- Four speeds on a snapping slider (Chill, Normal, Fast, Insane): passes start slower while players see each hand for the first time, then speed up once their starting hand comes back around
 - Reception-bell sound on each pass except the last card (when everyone holds one card, no countdown is needed), with a synthesized bell as backup
 - Built-in score keeping: after each round, tap each player's cards (food icons, nigiri-on-wasabi has its own tile, one tap for dumplings); the app works out sets, maki 1st/2nd and end-of-game pudding, and after each round shows a table of each player's points per food (nigiri, maki, tempura, sashimi, dumplings, pudding) with round and grand totals, leader crowned. Optional player names; "skip scoring" for paper users
 - Conveyor-belt animation (each food rides on its own plate, board or tray) and round-end celebration screen, with matching-size food sprites on transparent backgrounds: egg, salmon and squid nigiri, maki, sashimi, tempura, dumpling, wasabi and pudding

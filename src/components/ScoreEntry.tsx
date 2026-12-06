@@ -4,18 +4,25 @@ import { DUMPLING_POINTS, baseScore, emptyTally, makiPoints, type Counted, type 
 
 const IMG = Object.fromEntries(FOODS.map(f => [f.name, f.img]));
 
+// Card colours from the game; tiles use them semi-transparent (stronger once tapped).
+const CARD = {
+  tempura: '#c89bc6', sashimi: '#c8d82f', maki: '#cc1e27', nigiri: '#fec311',
+  wasabi: '#f38694', pudding: '#f6afb3', dumpling: '#6895d8',
+};
+const tint = (hex: string, on: boolean) => hex + (on ? 'CC' : '73'); // ~80% / ~45% opacity
+
 // Grid order; nigiri on wasabi gets its own tile so the app does the ×3.
-const TILES: { key: Counted; label: string; hint: string; img: string; wasabi?: boolean }[] = [
-  { key: 'tempura', label: 'Tempura', hint: '5 per pair', img: IMG.Tempura },
-  { key: 'sashimi', label: 'Sashimi', hint: '10 per 3', img: IMG.Sashimi },
-  { key: 'maki', label: 'Maki', hint: 'roll icons', img: IMG.Maki },
-  { key: 'egg', label: 'Egg', hint: '1', img: IMG.Egg },
-  { key: 'salmon', label: 'Salmon', hint: '2', img: IMG.Salmon },
-  { key: 'squid', label: 'Squid', hint: '3', img: IMG.Squid },
-  { key: 'eggW', label: 'Egg', hint: 'wasabi · 3', img: IMG.Egg, wasabi: true },
-  { key: 'salmonW', label: 'Salmon', hint: 'wasabi · 6', img: IMG.Salmon, wasabi: true },
-  { key: 'squidW', label: 'Squid', hint: 'wasabi · 9', img: IMG.Squid, wasabi: true },
-  { key: 'pudding', label: 'Pudding', hint: 'game end', img: IMG.Pudding },
+const TILES: { key: Counted; label: string; hint: string; img: string; color: string; wasabi?: boolean }[] = [
+  { key: 'tempura', label: 'Tempura', hint: '5 per pair', img: IMG.Tempura, color: CARD.tempura },
+  { key: 'sashimi', label: 'Sashimi', hint: '10 per 3', img: IMG.Sashimi, color: CARD.sashimi },
+  { key: 'maki', label: 'Maki', hint: 'roll icons', img: IMG.Maki, color: CARD.maki },
+  { key: 'egg', label: 'Egg', hint: '1', img: IMG.Egg, color: CARD.nigiri },
+  { key: 'salmon', label: 'Salmon', hint: '2', img: IMG.Salmon, color: CARD.nigiri },
+  { key: 'squid', label: 'Squid', hint: '3', img: IMG.Squid, color: CARD.nigiri },
+  { key: 'eggW', label: 'Egg', hint: 'wasabi · 3', img: IMG.Egg, color: CARD.wasabi, wasabi: true },
+  { key: 'salmonW', label: 'Salmon', hint: 'wasabi · 6', img: IMG.Salmon, color: CARD.wasabi, wasabi: true },
+  { key: 'squidW', label: 'Squid', hint: 'wasabi · 9', img: IMG.Squid, color: CARD.wasabi, wasabi: true },
+  { key: 'pudding', label: 'Pudding', hint: 'game end', img: IMG.Pudding, color: CARD.pudding },
 ];
 
 const panel = {
@@ -90,14 +97,18 @@ export function ScoreEntry({
               <button
                 onClick={() => set(tile.key, n + 1)}
                 className="w-full rounded-2xl p-1 pb-2 flex flex-col items-center active:scale-95 transition-transform"
-                style={{ background: n ? '#fff' : '#fffdf6', border: '3px solid #412009', color: '#412009' }}
+                style={{ background: tint(tile.color, n > 0), border: '3px solid #412009', color: '#412009' }}
               >
-                <div className="relative h-14 w-14">
-                  {tile.wasabi && (
-                    <img src={IMG.Wasabi} alt="" className="absolute h-10 w-10 -left-3 bottom-0 object-contain" />
-                  )}
-                  <img src={tile.img} alt="" className="relative h-14 w-14 object-contain" />
-                </div>
+                {tile.wasabi ? (
+                  /* nigiri + wasabi, side by side */
+                  <div className="h-14 flex items-center">
+                    <img src={tile.img} alt="" className="h-12 w-12 object-contain" />
+                    <span className="text-base font-bold -mx-0.5">+</span>
+                    <img src={IMG.Wasabi} alt="" className="h-10 w-10 object-contain" />
+                  </div>
+                ) : (
+                  <img src={tile.img} alt="" className="h-14 w-14 object-contain" />
+                )}
                 <span className="text-sm font-bold leading-tight">{tile.label}</span>
                 <span className="text-[10px] font-semibold leading-tight" style={{ color: '#920502' }}>{tile.hint}</span>
               </button>
@@ -126,7 +137,7 @@ export function ScoreEntry({
         {/* Dumplings: one tap on the count */}
         <div
           className="col-span-2 rounded-2xl p-1.5 flex items-center gap-1.5"
-          style={{ background: '#fffdf6', border: '3px solid #412009', color: '#412009' }}
+          style={{ background: tint(CARD.dumpling, t.dumpling > 0), border: '3px solid #412009', color: '#412009' }}
         >
           <img src={IMG.Dumpling} alt="" className="h-10 w-10 object-contain shrink-0" />
           <div className="flex-1 grid grid-cols-3 gap-1">
@@ -137,7 +148,8 @@ export function ScoreEntry({
                 aria-label={`${d === 5 ? '5 or more' : d} dumplings`}
                 className="py-1 rounded-lg text-sm font-bold active:scale-95"
                 style={{
-                  background: t.dumpling === d ? '#9BB7DD' : '#fff',
+                  background: t.dumpling === d ? CARD.dumpling : '#fff',
+                  color: t.dumpling === d ? '#fff' : '#412009',
                   border: '2px solid #412009',
                 }}
               >

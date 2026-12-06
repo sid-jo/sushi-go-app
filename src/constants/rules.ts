@@ -1,3 +1,6 @@
+// Every game is the full 3 rounds.
+export const ROUNDS = 3;
+
 // Hand size per player count (original Sushi Go! rules)
 export const cardsPerPlayer: Record<number, number> = {
   2: 10,

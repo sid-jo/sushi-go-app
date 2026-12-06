@@ -10,14 +10,13 @@ import { Scoreboard } from './components/Scoreboard';
 import type { Tally } from './scoring';
 import { useTimer } from './hooks/useTimer';
 import { unlockAudio, ringBell } from './bell';
-import { buildSchedule, type Speed } from './constants/rules';
+import { buildSchedule, ROUNDS, type Speed } from './constants/rules';
 import { FOODS } from './assets/food';
 
 type Phase = 'setup' | 'playing' | 'scoring' | 'roundEnd' | 'gameOver';
 
 interface GameConfig {
   players: number;
-  rounds: number;
   speed: Speed;
   names: string[];
 }
@@ -75,7 +74,7 @@ function PlayingScreen({
       {/* Round chip */}
       <div className="text-center">
         <span className="sushi-chip text-sm">
-          🍱 Round {currentRound} of {config.rounds}
+          🍱 Round {currentRound} of {ROUNDS}
         </span>
       </div>
 
@@ -231,22 +230,22 @@ function GameOverScreen({ scoreboard, onHome }: { scoreboard?: React.ReactNode; 
 
 export default function App() {
   const [phase, setPhase] = useState<Phase>('setup');
-  const [config, setConfig] = useState<GameConfig>({ players: 4, rounds: 3, speed: 'normal', names: [] });
+  const [config, setConfig] = useState<GameConfig>({ players: 4, speed: 'normal', names: [] });
   const [currentRound, setCurrentRound] = useState(1);
   // scores[r][p] = player p's cards in round r; scoring turns off for the game if skipped
   const [scores, setScores] = useState<Tally[][]>([]);
   const [scoring, setScoring] = useState(true);
 
-  const handleStart = useCallback((players: number, rounds: number, speed: Speed, names: string[]) => {
+  const handleStart = useCallback((players: number, speed: Speed, names: string[]) => {
     unlockAudio(); // Start tap: begin loading the bell so round 1's first bell isn't the fallback
-    setConfig({ players, rounds, speed, names });
+    setConfig({ players, speed, names });
     setCurrentRound(1);
     setScores([]);
     setScoring(true);
     setPhase('playing');
   }, []);
 
-  const lastRound = currentRound >= config.rounds;
+  const lastRound = currentRound >= ROUNDS;
   const handleRoundComplete = useCallback(() => {
     setPhase(scoring ? 'scoring' : lastRound ? 'gameOver' : 'roundEnd');
   }, [scoring, lastRound]);
