@@ -277,7 +277,7 @@ export default function App() {
   return (
     <div className="w-full min-h-dvh flex flex-col">
       {/* Top revolving belt — kaiten-zushi conveyor */}
-      <ConveyorBelt speed={40} itemSize={76} />
+      <ConveyorBelt speed={40} itemSize={84} />
 
       {/* Playfield framed by vertical bamboo/wood tin panels on left & right */}
       <div className="flex-1 flex w-full">

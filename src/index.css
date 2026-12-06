@@ -52,7 +52,7 @@ body {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 12px 0;
+  padding: 8px 0;
   isolation: isolate;
   /* metal frame top + bottom */
   border-top: 3px solid #2a1606;

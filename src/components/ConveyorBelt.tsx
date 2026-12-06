@@ -7,7 +7,7 @@ interface ConveyorBeltProps {
   className?: string;
 }
 
-// Endless revolving sushi belt: transparent food sprites ride directly on the belt.
+// Endless revolving sushi belt: each food rides on its plate/board/tray directly on the belt.
 export function ConveyorBelt({
   speed = 35,
   reverse = false,
@@ -38,7 +38,7 @@ export function ConveyorBelt({
             }}
           >
             <img
-              src={f.img}
+              src={f.belt}
               alt={f.name}
               draggable={false}
               style={{ width: itemSize, height: itemSize, objectFit: 'contain', filter: 'drop-shadow(0 5px 4px rgba(0,0,0,0.55))' }}
