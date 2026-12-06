@@ -7,8 +7,7 @@ interface ConveyorBeltProps {
   className?: string;
 }
 
-// Endless revolving sushi belt with extracted food items (no card backgrounds).
-// Each food rides on a little colored "plate" so it reads as a kaiten-zushi belt.
+// Endless revolving sushi belt: transparent food sprites ride directly on the belt.
 export function ConveyorBelt({
   speed = 35,
   reverse = false,
@@ -35,7 +34,6 @@ export function ConveyorBelt({
             style={{
               width: plateSize,
               height: plateSize,
-              background: `radial-gradient(circle at 50% 45%, #fff 0 55%, ${f.accent} 55% 100%)`,
               transform: `translateY(${i % 2 === 0 ? -2 : 2}px)`,
             }}
           >
@@ -43,7 +41,7 @@ export function ConveyorBelt({
               src={f.img}
               alt={f.name}
               draggable={false}
-              style={{ width: itemSize, height: itemSize, objectFit: 'contain' }}
+              style={{ width: itemSize, height: itemSize, objectFit: 'contain', filter: 'drop-shadow(0 5px 4px rgba(0,0,0,0.55))' }}
             />
           </div>
         ))}

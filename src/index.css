@@ -52,7 +52,7 @@ body {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 18px 0;
+  padding: 12px 0;
   isolation: isolate;
   /* metal frame top + bottom */
   border-top: 3px solid #2a1606;
@@ -102,12 +102,9 @@ body {
 
 .conveyor-plate {
   flex: none;
-  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid #fff;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.5), inset 0 -3px 6px rgba(0,0,0,0.18);
   transition: transform 0.2s;
 }
 
