@@ -1,5 +1,4 @@
-// Vector sprites traced from the card art (image-to-svg skill), transparent backgrounds.
-import chopsticks from './chopsticks.svg';
+// Vector sprites traced from the PNG cutouts beside them (image-to-svg skill), transparent backgrounds.
 import dumpling from './dumpling.svg';
 import egg from './egg.svg';
 import maki from './maki.svg';
@@ -26,5 +25,4 @@ export const FOODS: FoodItem[] = [
   { name: 'Wasabi',     img: wasabi,     accent: '#F2C84B' },
   { name: 'Squid',      img: squid,      accent: '#F2C84B' },
   { name: 'Pudding',    img: pudding,    accent: '#F4C8C5' },
-  { name: 'Chopsticks', img: chopsticks, accent: '#A9D4C4' },
 ];

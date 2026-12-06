@@ -60,7 +60,7 @@ export function Scoreboard({ names, rounds, final }: { names: string[]; rounds: 
           ))}
         </div>
         <p className="mt-2 text-[10px] font-semibold text-center opacity-70">
-          {final ? 'Pudding: +6 most, −6 fewest (whole game)' : 'Pudding: cards this round, scored at game end'}
+          {final ? 'Pudding: +6 most, −6 fewest (whole game)' : ''}
         </p>
       </div>
     </div>
