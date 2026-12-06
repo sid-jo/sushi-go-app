@@ -44,6 +44,9 @@ Goal: quick, intuitive tallying with minimal mental math and minimal taps. Layou
 
 ## Changelog
 
+### 2026-12-06 (branch `red-seigaiha-bg`, not merged)
+- **Red seigaiha background:** the cream tatami background is replaced by a red wave-scale pattern from the user's reference image, rebuilt as a 40×20 seamless SVG tile (`src/assets/images/seigaiha.svg`) with the vignette as a CSS radial gradient on top. Text that sat directly on the background (setup subtitle, round-end and game-over hints) is now cream so it stays readable. Why: user asked for the new look; held on a branch until they approve the merge.
+
 ### 2026-12-05
 - **Fix: bell silent in Safari after a game ends.** Cause: `useBellSound` created a new `AudioContext` on every round mount (never closed) and resumed it outside user gestures. Replaced with `src/bell.ts` (single shared context, unlocked on Start/Play taps, synthesized-bell fallback ported from the old `sushi_go_timer` repo). Deleted `src/hooks/useBellSound.ts`.
 - **Cleanup:** removed the unused `colors` export from `src/constants/theme.ts`; removed unused CSS animations (`spin-slow`, `wobble`, `card-pop`); removed the dangling `bob` class on round-end food images (no CSS existed for it, so there was no visual change).

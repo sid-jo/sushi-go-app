@@ -19,7 +19,7 @@ export function Setup({ onStart }: SetupProps) {
       {/* Hero — Sushi Go logo */}
       <div className="text-center pt-2">
         <h1 className="sushi-logo text-5xl m-0">SUSHI GO!</h1>
-        <p className="mt-2 font-bold tracking-widest text-sm uppercase" style={{ color: '#920502' }}>
+        <p className="mt-2 font-bold tracking-widest text-sm uppercase" style={{ color: '#EDE1C6' }}>
           ★ Interval Timer ★
         </p>
       </div>

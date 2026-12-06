@@ -177,7 +177,7 @@ function RoundEndScreen({
       </div>
 
       {scoreboard ?? (
-        <p className="text-base font-semibold" style={{ color: '#412009' }}>
+        <p className="text-base font-semibold" style={{ color: '#EDE1C6' }}>
           Score your cards, deal the next round.
         </p>
       )}
@@ -206,7 +206,7 @@ function GameOverScreen({ scoreboard, onHome }: { scoreboard?: React.ReactNode; 
       <h2 className="sushi-logo text-6xl m-0">GAME OVER!</h2>
 
       {scoreboard ?? (
-        <p className="text-base font-semibold" style={{ color: '#412009' }}>
+        <p className="text-base font-semibold" style={{ color: '#EDE1C6' }}>
           Thanks for playing — tally those pudding points!
         </p>
       )}
